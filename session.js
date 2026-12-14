@@ -192,7 +192,7 @@
     .study-scale input:focus-visible + span {outline:3px solid var(--accent,#354f80);outline-offset:2px}
     .study-scale input:checked + span {color:#fff;background:var(--accent,#354f80);border-color:var(--accent,#354f80);box-shadow:inset 0 0 0 2px var(--accent,#354f80),inset 0 0 0 3px #fff}
     .study-scale-ends {display:flex;justify-content:space-between;color:var(--muted,#596575);font-size:.875rem;margin-top:.3rem}
-    @media(max-width:560px){.study-button{min-height:40px;padding:.32rem .68rem;font-size:.9rem}.study-dialog{padding:1rem}.study-dialog h2{font-size:1.15rem}.study-dialog input[type=text]{min-height:40px}.study-scale span{min-height:40px}}
+    @media(max-width:560px){.study-button{min-height:36px;padding:.26rem .58rem;font-size:.9rem}.study-dialog{padding:1rem}.study-dialog h2{font-size:1.15rem}.study-dialog input[type=text]{min-height:40px}.study-scale span{min-height:40px}}
     @media(max-width:400px){.study-dialog{padding:.9rem}.study-scale{gap:.2rem}}
     @media(max-width:375px){
       #study-seq-dialog {width:calc(100vw - 4px);padding-inline:.75rem}

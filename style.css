@@ -139,9 +139,9 @@ audio { display: block; width: 100%; max-width: 720px; margin: .3rem 0; }
   .mast { min-height: 52px; gap: 9px; }
   .brand { font-size: .74rem; line-height: 1.35; gap: 7px; }
   .mark { width: 22px; gap: 2px; }
-  #participant { min-height: 40px; font-size: .72rem; padding: .32rem .48rem; }
+  #participant { min-height: 36px; font-size: .69rem; padding: .26rem .42rem; }
   main { margin-block: 10px 22px; }
-  button { min-height: 40px; padding: .32rem .65rem; font-size: .9rem; }
+  button { min-height: 36px; padding: .26rem .58rem; font-size: .9rem; }
   summary { min-height: 40px; }
   .intro { margin-bottom: 7px; }
   .intro h1 { font-size: 1.4rem; line-height: 1.28; }
@@ -161,8 +161,8 @@ audio { display: block; width: 100%; max-width: 720px; margin: .3rem 0; }
   .filter-strip { gap: 6px 8px; }
   .filter-strip legend, .thickness-field > label { margin-bottom: 2px; font-size: .84rem; }
   .chips { gap: 5px; }
-  .choice span { min-height: 40px; font-size: .88rem; }
-  .unit-input { height: 40px; }
+  .choice span { min-height: 36px; font-size: .88rem; }
+  .unit-input { height: 38px; }
   #take-progress { font-size: .82rem; }
   #conditions-panel:has(#conditions-form[hidden]) { grid-template-columns: 1fr auto; gap: 0 6px; }
   #conditions-panel:has(#conditions-form[hidden]) .stage-head { grid-column: 1; grid-row: 1; }

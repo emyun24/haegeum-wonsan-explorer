@@ -105,13 +105,13 @@
 }
 @media (max-width: 520px) {
   .fr-takes { gap: 4px; }
-  .fr-takes button { flex: 1; min-width: 0; min-height: 40px; padding-inline: .25rem; font-size: .78rem; }
+  .fr-takes button { flex: 1; min-width: 0; min-height: 36px; padding-inline: .25rem; font-size: .78rem; }
   .fr-console { padding: 8px; gap: 6px; }
   .fr-heading { font-size: .9rem; }
   .fr-time { font-size: 1.55rem; }
   .fr-transport { gap: 4px; }
-  .fr-transport button { flex: 1; min-height: 40px; gap: .28rem; padding: .28rem .2rem; font-size: .76rem; white-space: nowrap; }
-  .fr-access button, .fr-playback button { min-height: 40px; padding: .28rem .55rem; font-size: .8rem; }
+  .fr-transport button { flex: 1; min-height: 38px; gap: .28rem; padding: .24rem .2rem; font-size: .76rem; white-space: nowrap; }
+  .fr-access button, .fr-playback button { min-height: 38px; padding: .24rem .5rem; font-size: .8rem; }
   .fr-transport .fr-icon { transform: scale(.84); }
 }
 @media (max-width: 360px) {
