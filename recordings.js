@@ -136,7 +136,7 @@
         </div>
         <div class="fr-take-actions" role="group" aria-label="${index + 1}회차 파일 작업">
           <button type="button" data-action="record"><span class="fr-icon fr-disc" aria-hidden="true"></span><span>녹음</span></button>
-          <button type="button" data-action="upload">파일 업로드</button>
+          <button type="button" data-action="upload"><svg class="fr-action-svg" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 12.5v4h12v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>파일 업로드</span></button>
           <input type="file" hidden>
           <button type="button" data-action="delete" hidden>삭제</button>
           <button type="button" data-action="next" hidden>다음 회차 →</button>
@@ -279,7 +279,7 @@
         view.record.disabled = !enabled || !!active;
         view.record.lastElementChild.textContent = take ? '다시 녹음' : '녹음';
         view.upload.disabled = view.fileInput.disabled = !enabled || !!active;
-        view.upload.textContent = take ? '파일 교체' : '파일 업로드';
+        view.upload.lastElementChild.textContent = take ? '파일 교체' : '파일 업로드';
         view.remove.hidden = !take;
         view.remove.disabled = !enabled || !!active;
         view.playback.hidden = !take;
