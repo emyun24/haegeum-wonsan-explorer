@@ -244,7 +244,7 @@
         feedback.textContent='실제 목표 녹음을 그래프에 추가했습니다.';
       }catch(e){if(turn===attempt && results.get(mm)===item)feedback.textContent=e.message;}
     });
-    const heading=make('h3',order+'. '+title);
+    const heading=make('h3',title);
     heading.tabIndex=-1;
     root.append(heading,make('p',c.current+' → '+mm+' mm · 위치 '+c.location+' · '+pitch(c.position)+' 포지션','result-meta'),audio,details);
     const list=byId('results');
