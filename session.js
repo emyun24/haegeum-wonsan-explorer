@@ -219,7 +219,7 @@
       <dialog class="study-dialog" id="study-id-dialog" aria-labelledby="study-id-title">
         <form id="study-id-form" novalidate>
           <h2 id="study-id-title">참여자 번호 입력</h2>
-          <p id="study-id-intro">연구자가 안내한 참여자 번호를 입력해 주세요.</p>
+          <p id="study-id-intro">연구자가 안내한 참여자 번호를 입력해 주세요. 번호를 입력해야 실험을 시작할 수 있습니다.</p>
           <label for="study-id-input" class="study-label">참여자 번호</label>
           <input id="study-id-input" type="text" placeholder="P01" autocomplete="off" maxlength="5" spellcheck="false" autocapitalize="characters" aria-describedby="study-id-intro study-id-summary study-id-error" required>
           <p id="study-id-summary" class="study-note"></p>

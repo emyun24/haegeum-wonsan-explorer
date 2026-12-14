@@ -118,62 +118,72 @@
     let selected = 0;
     let active = null;
     let enabled = true;
-    let playerUrl = null;
+    const playerUrls = Array(takeCount).fill(null);
     container.classList.add('field-recordings');
     container.innerHTML = `
-      <div class="fr-takes" role="group" aria-label="녹음 회차 선택"></div>
-      <div class="fr-console" data-phase="idle">
-        <div class="fr-display">
-          <div class="fr-title"><strong class="fr-heading"></strong><span class="fr-state" role="status"></span></div>
-          <div class="fr-readout"><span class="fr-time" aria-label="녹음 경과 시간">00:00</span>
-            <canvas class="fr-wave" width="480" height="56" aria-hidden="true"></canvas></div>
+      <div class="fr-takes" role="list" aria-label="다섯 회차 녹음"></div>
+      <div class="fr-message" role="status"></div>`;
+    const trackRows = container.querySelector('.fr-takes');
+    const message = container.querySelector('.fr-message');
+    const rowViews = takes.map((_, index) => {
+      const row = document.createElement('article');
+      row.className = 'fr-take-row';
+      row.setAttribute('role', 'listitem');
+      row.innerHTML = `
+        <div class="fr-take-top">
+          <button type="button" class="fr-take-select" aria-pressed="false"><strong>${index + 1}회차</strong><span class="fr-take-state">녹음 전</span></button>
+          <div class="fr-take-info"><strong class="fr-file-name">아직 등록된 녹음이 없습니다</strong><span class="fr-file-detail"></span></div>
         </div>
-        <div class="fr-transport" role="group" aria-label="녹음 조작">
-          <button type="button" data-action="record"><span class="fr-icon fr-disc" aria-hidden="true"></span><span>녹음 시작</span></button>
-          <button type="button" data-action="pause"><span class="fr-icon fr-pause" aria-hidden="true"></span><span>일시정지</span></button>
-          <button type="button" data-action="stop"><span class="fr-icon fr-square" aria-hidden="true"></span><span>녹음 종료</span></button>
+        <div class="fr-take-actions" role="group" aria-label="${index + 1}회차 파일 작업">
+          <button type="button" data-action="record"><span class="fr-icon fr-disc" aria-hidden="true"></span><span>녹음</span></button>
+          <button type="button" data-action="upload">파일 업로드</button>
+          <input type="file" hidden>
+          <button type="button" data-action="delete" hidden>삭제</button>
+          <button type="button" data-action="next" hidden>다음 회차 →</button>
         </div>
-      </div>
-      <div class="fr-access">
-        <button type="button" data-action="upload">
-          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12V3m-3.5 3.5L10 3l3.5 3.5M3 12v4.5h14V12"/></svg><span>파일 업로드</span>
-        </button>
-        <small class="fr-formats">M4A, WAV, MP3 등</small>
-        <input type="file" hidden>
-        <button type="button" class="fr-cancel" data-action="cancel" hidden>취소</button>
-      </div>
-      <div class="fr-message" role="status"></div>
-      <div class="fr-playback" hidden>
-        <div><strong class="fr-player-title"></strong><span class="fr-detail"></span></div>
-        <audio controls preload="metadata"></audio>
-        <button type="button" data-action="next" hidden></button>
-      </div>`;
-    const find = selector => container.querySelector(selector);
-    const control = action => find('[data-action="' + action + '"]');
-    const trackButtons = find('.fr-takes');
-    const consolePanel = find('.fr-console');
-    const heading = find('.fr-heading');
-    const state = find('.fr-state');
-    const time = find('.fr-time');
-    const waveform = find('.fr-wave');
-    const brush = waveform.getContext('2d');
-    const capture = control('record'), pause = control('pause'), stop = control('stop');
-    const upload = control('upload'), cancel = control('cancel'), next = control('next');
-    const fileInput = find('input[type=file]');
-    fileInput.accept = fileTypes;
-    const message = find('.fr-message');
-    const playback = find('.fr-playback'), player = playback.querySelector('audio');
-    const playerTitle = find('.fr-player-title'), detail = find('.fr-detail');
-    const slots = takes.map((_, index) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.dataset.take = String(index + 1);
-      button.innerHTML = '<span>' + (index + 1) + '회</span><i aria-hidden="true"></i>';
-      button.addEventListener('click', () => choose(index));
-      trackButtons.append(button);
-      return button;
+        <div class="fr-playback" hidden><strong>듣기</strong><audio class="fr-player" controls preload="metadata"></audio></div>
+        <div class="fr-console" data-phase="idle" hidden>
+          <div class="fr-display">
+            <div class="fr-title"><strong class="fr-heading">${index + 1}회차 녹음</strong><span class="fr-state" role="status"></span></div>
+            <div class="fr-readout"><span class="fr-time" aria-label="녹음 경과 시간">00:00</span><canvas class="fr-wave" width="480" height="56" aria-hidden="true"></canvas></div>
+          </div>
+          <div class="fr-transport" role="group" aria-label="${index + 1}회차 녹음 조작">
+            <button type="button" data-action="pause"><span class="fr-icon fr-pause" aria-hidden="true"></span><span>일시정지</span></button>
+            <button type="button" data-action="stop"><span class="fr-icon fr-square" aria-hidden="true"></span><span>녹음 종료</span></button>
+            <button type="button" data-action="cancel">취소</button>
+          </div>
+        </div>`;
+      trackRows.append(row);
+      const view = {
+        row, select: row.querySelector('.fr-take-select'), state: row.querySelector('.fr-take-state'),
+        fileName: row.querySelector('.fr-file-name'), detail: row.querySelector('.fr-file-detail'),
+        record: row.querySelector('[data-action="record"]'), upload: row.querySelector('[data-action="upload"]'),
+        fileInput: row.querySelector('input[type=file]'), remove: row.querySelector('[data-action="delete"]'),
+        next: row.querySelector('[data-action="next"]'), playback: row.querySelector('.fr-playback'), player: row.querySelector('audio'),
+        console: row.querySelector('.fr-console'), heading: row.querySelector('.fr-heading'),
+        consoleState: row.querySelector('.fr-state'), time: row.querySelector('.fr-time'), waveform: row.querySelector('.fr-wave'),
+        pause: row.querySelector('[data-action="pause"]'), stop: row.querySelector('[data-action="stop"]'), cancel: row.querySelector('[data-action="cancel"]'),
+      };
+      view.fileInput.accept = fileTypes;
+      view.select.addEventListener('click', () => choose(index));
+      view.record.addEventListener('click', () => startMic(index));
+      view.upload.addEventListener('click', () => view.fileInput.click());
+      view.fileInput.addEventListener('change', () => {
+        const file = view.fileInput.files[0]; view.fileInput.value = '';
+        if (file && enabled && !active) void read(begin(index, 'decoding'), file);
+      });
+      view.remove.addEventListener('click', () => {
+        if (takes[index] && window.confirm((index + 1) + '회차 녹음을 삭제할까요?')) { discard(index); announce('녹음을 삭제했습니다.'); notify(); }
+      });
+      view.next.addEventListener('click', () => {
+        const nextIndex = nextEmptyTake();
+        if (nextIndex >= 0) { choose(nextIndex); rowViews[nextIndex]?.select.focus(); rowViews[nextIndex]?.row.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+      });
+      view.pause.addEventListener('click', () => togglePause(index));
+      view.stop.addEventListener('click', () => { if (active?.index === index) stopRecording(active); });
+      view.cancel.addEventListener('click', () => { if (active?.index === index) cancelActive(); });
+      return view;
     });
-
     function announce(text, error = false) {
       message.textContent = text;
       message.dataset.error = String(error);
@@ -196,7 +206,9 @@
     }
 
     function drawWave() {
-      if (!brush) return;
+      const view = rowViews[active?.index >= 0 ? active.index : selected];
+      if (!view) return;
+      const waveform = view.waveform, brush = waveform.getContext('2d');
       const width = waveform.width, mid = waveform.height / 2;
       brush.clearRect(0, 0, width, mid * 2);
       brush.lineWidth = 1.5;
@@ -233,7 +245,8 @@
       const seconds = Math.floor(active ? elapsed(active) / 1000 : (takes[selected]?.duration || 0));
       const pad = n => String(n).padStart(2, '0');
       const value = pad(Math.floor(seconds / 60)) + ':' + pad(seconds % 60);
-      if (time.textContent !== value) time.textContent = value;
+      const view = rowViews[active?.index >= 0 ? active.index : selected];
+      if (view && view.time.textContent !== value) view.time.textContent = value;
       drawWave();
     }
 
@@ -248,45 +261,48 @@
     }
 
     function render() {
-      const take = takes[selected], phase = active?.phase || 'idle';
-      const paused = phase === 'paused', recording = phase === 'recording';
-      consolePanel.dataset.phase = phase;
-      heading.textContent = (selected + 1) + '회차 녹음';
       const label = {permission:'마이크 권한 확인', recording:'녹음 중', paused:'일시정지', decoding:'녹음 확인 중', restoring:'불러오는 중'};
-      const stateText = label[phase] || (take ? '녹음 등록됨' : '녹음 대기');
-      if (state.textContent !== stateText) state.textContent = stateText;
-      slots.forEach((button, i) => {
-        button.setAttribute('aria-pressed', String(i === selected));
-        button.setAttribute('aria-label', (i + 1) + '회차 · ' + (takes[i] ? '등록됨' : '비어 있음'));
-        button.dataset.filled = String(!!takes[i]);
-        button.disabled = !!active;
-      });
-      capture.lastElementChild.textContent = take ? '다시 녹음' : '녹음 시작';
-      capture.disabled = !enabled || !!active;
-      pause.disabled = !enabled || !(recording || paused) || !!active?.switching || !active?.recorder?.pause || !active.recorder.resume;
-      pause.firstElementChild.classList.toggle('fr-resume', paused);
-      pause.lastElementChild.textContent = paused ? '녹음 재개' : '일시정지';
-      stop.disabled = !enabled || !(recording || paused);
-      upload.disabled = fileInput.disabled = !enabled || !!active;
-      upload.lastElementChild.textContent = take ? '파일 교체' : '파일 업로드';
-      fileInput.setAttribute('aria-label', (selected + 1) + '회차 연주 파일');
-      cancel.hidden = !active || phase === 'restoring';
-      playback.hidden = !take || !!active;
-      const source = take?.url || null;
-      if (playerUrl !== source) {
-        player.pause();
-        if (source) player.src = source;
-        else { player.removeAttribute('src'); player.load(); }
-        playerUrl = source;
-      }
-      if (take) {
-        playerTitle.textContent = (selected + 1) + '회차 원음';
-        player.setAttribute('aria-label', playerTitle.textContent + ' 듣기');
-        detail.textContent = take.name + ' · ' + take.duration.toFixed(1) + '초';
-      }
+      const paused = active?.phase === 'paused', recording = active?.phase === 'recording';
       const nextIndex = nextEmptyTake();
-      next.hidden = !enabled || !take || nextIndex < 0 || !!active;
-      if (!next.hidden) next.textContent = (nextIndex + 1) + '회차로 이동 →';
+      rowViews.forEach((view, i) => {
+        const take = takes[i], activeHere = active?.index === i, phase = activeHere ? active.phase : 'idle';
+        const stateText = activeHere ? label[phase] || '녹음 중' : take ? '파일 등록됨' : '녹음 전';
+        view.row.dataset.selected = String(i === selected);
+        view.row.dataset.filled = String(!!take);
+        view.select.setAttribute('aria-pressed', String(i === selected));
+        view.select.setAttribute('aria-label', (i + 1) + '회차 선택 · ' + stateText);
+        view.select.disabled = !!active;
+        view.state.textContent = stateText;
+        view.fileName.textContent = take?.name || '아직 등록된 녹음이 없습니다';
+        view.fileName.title = take?.name || '';
+        view.detail.textContent = take ? take.duration.toFixed(1) + '초' : 'M4A, WAV, MP3 등';
+        view.record.disabled = !enabled || !!active;
+        view.record.lastElementChild.textContent = take ? '다시 녹음' : '녹음';
+        view.upload.disabled = view.fileInput.disabled = !enabled || !!active;
+        view.upload.textContent = take ? '파일 교체' : '파일 업로드';
+        view.remove.hidden = !take;
+        view.remove.disabled = !enabled || !!active;
+        view.playback.hidden = !take;
+        const source = take?.url || null;
+        if (playerUrls[i] !== source) {
+          view.player.pause();
+          if (source) view.player.src = source;
+          else { view.player.removeAttribute('src'); view.player.load(); }
+          playerUrls[i] = source;
+        }
+        view.player.setAttribute('aria-label', (i + 1) + '회차 녹음 듣기');
+        view.console.hidden = !activeHere || phase === 'restoring';
+        view.console.dataset.phase = phase;
+        view.consoleState.textContent = activeHere ? stateText : '';
+        view.pause.disabled = !enabled || !activeHere || !(recording || paused) || !!active?.switching || !active?.recorder?.pause || !active.recorder.resume;
+        view.pause.firstElementChild.classList.toggle('fr-resume', paused && activeHere);
+        view.pause.lastElementChild.textContent = paused && activeHere ? '녹음 재개' : '일시정지';
+        view.stop.disabled = !enabled || !activeHere || !(recording || paused);
+        view.cancel.hidden = !activeHere || phase === 'restoring';
+        view.cancel.disabled = !activeHere;
+        view.next.hidden = !enabled || !take || nextIndex < 0 || !!active || i !== selected;
+        if (!view.next.hidden) view.next.textContent = (nextIndex + 1) + '회차로 이동 →';
+      });
       drawDisplay();
     }
 
@@ -296,9 +312,10 @@
     }
 
     function begin(index, phase) {
+      if (index >= 0) selected = index;
       const op = {index, phase, savedMs: 0, started: null};
       active = op;
-      player.pause();
+      rowViews.forEach(view => view.player.pause());
       announce('');
       notify();
       return op;
@@ -332,8 +349,9 @@
     function discard(index) {
       const take = takes[index];
       if (!take) return;
-      if (playerUrl === take.url) {
-        player.pause(); player.removeAttribute('src'); player.load(); playerUrl = null;
+      if (playerUrls[index] === take.url) {
+        const player = rowViews[index].player;
+        player.pause(); player.removeAttribute('src'); player.load(); playerUrls[index] = null;
       }
       URL.revokeObjectURL(take.url);
       takes[index] = null;
@@ -347,6 +365,7 @@
           (other.digest === take.digest || other.pcmDigest === take.pcmDigest));
         if (duplicate !== -1) throw new Error((duplicate + 1) + '회차와 같은 녹음입니다. 따로 연주한 녹음을 선택해 주세요.');
         take.peaks = summarize(take.samples);
+        take.name = file.name || ('현장 녹음 · ' + (op.index + 1) + '회차');
         take.url = samplesToUrl(take.samples);
         discard(op.index);
         takes[op.index] = take;
@@ -393,9 +412,9 @@
       } catch { op.analyser = null; }
     }
 
-    async function startMic() {
+    async function startMic(index = selected) {
       if (!enabled || active) return;
-      const op = begin(selected, 'permission');
+      const op = begin(index, 'permission');
       if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
         finish(op, '마이크를 사용할 수 없습니다. HTTPS 주소에서 마이크 권한을 허용하거나 파일을 업로드해 주세요.', true);
         return;
@@ -432,27 +451,15 @@
       } catch (error) { finish(op, microphoneError(error), true); }
     }
 
-    capture.addEventListener('click', startMic);
-    pause.addEventListener('click', () => {
+    function togglePause(index) {
       const op = active;
-      if (!op || op.switching) return;
+      if (!op || op.index !== index || op.switching) return;
       try {
         op.switching = true;
         if (op.phase === 'paused') op.recorder.resume(); else op.recorder.pause();
         render();
       } catch { op.switching = false; announce('일시정지 상태를 바꾸지 못했습니다. 녹음을 종료한 뒤 다시 시도해 주세요.', true); render(); }
-    });
-    stop.addEventListener('click', () => stopRecording(active));
-    upload.addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', () => {
-      const file = fileInput.files[0]; fileInput.value = '';
-      if (file && enabled && !active) void read(begin(selected, 'decoding'), file);
-    });
-    next.addEventListener('click', () => {
-      const index = nextEmptyTake();
-      if (index >= 0) { choose(index); capture.focus(); }
-    });
-    cancel.addEventListener('click', cancelActive);
+    }
     document.addEventListener('play', event => {
       if (active?.stream && event.target.tagName === 'AUDIO') event.target.pause();
     }, true);

@@ -86,13 +86,12 @@
   function clearAll() {
     restoration++; config=null; attempted=false; clearOutputs(); recorder?.reset(); previousSlots=[];
     byId('record-panel').hidden=byId('settings-summary').hidden=true; byId('conditions-form').hidden=false;
-    conditionsForm.reset(); byId('guide-panel').open=true; byId('takes').hidden=false; byId('build').hidden=false;
+    conditionsForm.reset(); byId('takes').hidden=false; byId('build').hidden=false;
     toggleControls();
   }
   function showSettings(c) {
     config=c;
     setConditionChoices(c);
-    byId('guide-panel').open = false;
     byId('conditions-form').hidden=true; byId('settings-summary').hidden=byId('record-panel').hidden=false;
     byId('conditions-value').textContent='박 원산 '+c.current+' mm · 위치 '+c.location+' · '+pitch(c.position)+' 포지션';
     byId('note-instruction').textContent='유현 '+pitch(c.position)+' → 중현 '+(c.position==='Ed'?'A♭':'D♭')+
