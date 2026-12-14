@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="216" viewBox="0 0 340 216" role="img" aria-labelledby="title description">
+  <title id="title">복판에서 본 원산 위치</title>
+  <desc id="description">복판 위쪽에서 아래로 3분의 1 지점에 놓인 검은 원산이 위치 2입니다. 그 위의 짧은 점선은 위치 1을 나타냅니다.</desc>
+  <g fill="none" stroke="#29332f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M155 8V57 M173 8V57"/>
+    <path d="M149 71.65V64 Q149 57 155 57 H173 Q179 57 179 64 V71.65"/>
+    <circle cx="164" cy="139" r="69"/>
+  </g>
+  <g fill="none" stroke="#56605b" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5">
+    <path d="M129 93h70"/>
+    <path d="M82 116h172"/>
+    <path d="M85 162h157"/>
+  </g>
+  <rect x="147" y="108" width="34" height="16" rx=".8" fill="#222a26"/>
+  <g fill="#29332f" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="16" font-weight="550" dominant-baseline="central">
+    <text x="75" y="116" text-anchor="end">1/3 지점</text>
+    <text x="225" y="93">위치 1</text>
+    <text x="261" y="116">위치 2</text>
+  </g>
+</svg>

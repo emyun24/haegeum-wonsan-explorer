@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="216" viewBox="0 0 340 216" role="img" aria-labelledby="title description">
+  <title id="title">옆에서 본 원산 두께</title>
+  <desc id="description">세로선은 복판, 오른쪽 검은 단면은 원산입니다. 왼쪽 괄호는 복판에 닿는 면의 위끝부터 아래끝까지 측정한 원산 두께(mm)를 나타냅니다.</desc>
+  <g fill="none" stroke="#29332f" stroke-width="2" stroke-linecap="round">
+    <path d="M169 42v154"/>
+    <path d="M192 82v19" stroke-width="1.4"/>
+  </g>
+  <path d="M169 104h28q4 0 8 5l13 17q3 4 3 10h-52z"
+        transform="translate(169 120) scale(0.8) translate(-169 -120)"
+        fill="#222a26"/>
+  <g fill="none" stroke="#29332f" stroke-width="1.7" stroke-linecap="round">
+    <path d="M159 107.2q-12 2.4-12 12.8t12 12.8"/>
+    <path d="M131 120h16"/>
+  </g>
+  <g fill="#29332f" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="16" font-weight="550" text-anchor="middle" dominant-baseline="central">
+    <text x="169" y="25">복판</text>
+    <text x="192" y="69">원산</text>
+    <text x="124" y="120" text-anchor="end">두께(mm)</text>
+  </g>
+</svg>
