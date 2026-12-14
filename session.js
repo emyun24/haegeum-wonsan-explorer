@@ -12,6 +12,7 @@
   let preparedPredictions;
   let ready = false;
   let reason = '';
+  let identityRequired = false;
   let conditions = {};
   let ui;
 
@@ -216,9 +217,10 @@
       <p id="study-issue" class="study-error" role="alert"></p>
       <dialog class="study-dialog" id="study-id-dialog" aria-labelledby="study-id-title">
         <form id="study-id-form" novalidate>
-          <h2 id="study-id-title">참여자 설정</h2>
+          <h2 id="study-id-title">참여자 번호 입력</h2>
+          <p id="study-id-intro">연구자가 안내한 참여자 번호를 입력해 주세요. 번호를 입력해야 실험을 시작할 수 있습니다.</p>
           <label for="study-id-input" class="study-label">참여자 번호</label>
-          <input id="study-id-input" type="text" placeholder="P01" autocomplete="off" maxlength="5" spellcheck="false" autocapitalize="characters" aria-describedby="study-id-summary study-id-error" required>
+          <input id="study-id-input" type="text" placeholder="P01" autocomplete="off" maxlength="5" spellcheck="false" autocapitalize="characters" aria-describedby="study-id-intro study-id-summary study-id-error" required>
           <p id="study-id-summary" class="study-note"></p>
           <p id="study-id-error" class="study-error" role="alert"></p>
           <div class="study-actions"><button id="study-reset" class="study-button" type="button" disabled>과업 초기화</button><button class="study-button" type="button" id="study-id-close">닫기</button><button id="study-id-apply" class="study-button study-primary" type="submit">실험 시작</button></div>
@@ -249,10 +251,11 @@
       issue: byId('issue'), hint: byId('hint'), notice: byId('notice'), finish: byId('finish'), download: byId('download'), csv: byId('csv'),
       stop: byId('stop'), stopDialog: byId('stop-dialog'),
       identity: byId('id-dialog'), idForm: byId('id-form'), idInput: byId('id-input'), idError: byId('id-error'), idSummary: byId('id-summary'),
-      apply: byId('id-apply'), reset: byId('reset'),
+      apply: byId('id-apply'), reset: byId('reset'), idClose: byId('id-close'),
       survey: byId('seq-dialog'), surveyForm: byId('seq-form'), surveyTitle: byId('seq-title'), surveyButton: byId('seq-submit'), surveyError: byId('seq-error'),
     };
-    byId('id-close').addEventListener('click', () => ui.identity.close());
+    ui.idClose.addEventListener('click', () => ui.identity.close());
+    ui.identity.addEventListener('cancel', event => { if (identityRequired) event.preventDefault(); });
     byId('seq-close').addEventListener('click', () => ui.survey.close());
     ui.finish.addEventListener('click', () => finishTask('completed'));
     ui.stop.addEventListener('click', () => {
@@ -280,7 +283,7 @@
     ui.finish.disabled = !state.participant || done || (state.phase === 'task' && !ready);
     ui.hint.textContent = done ? '두 과업의 응답을 저장했습니다.' : state.phase === 'survey' ?
       '과업을 종료했습니다. 난이도 설문에 응답해 주세요.' : !state.participant ?
-      '오른쪽 상단에서 참여자 번호를 설정해 주세요.' : reason;
+      '실험을 시작하려면 참여자 번호를 입력해 주세요.' : reason;
     ui.notice.textContent = storageScope === 'memory' ?
       '이 브라우저는 응답을 임시 보관합니다. 결과 파일을 받을 때까지 창을 유지해 주세요.' :
       storageScope === 'sessionStorage' ? '이 브라우저는 현재 탭에서만 응답을 보관합니다.' : '';
@@ -298,8 +301,11 @@
     if (restoreSurvey && state.phase === 'survey') openSurvey();
   }
 
-  function openParticipant() {
+  function openParticipant(required = false) {
     if (!ui || ui.identity.open) return;
+    identityRequired = !!required;
+    ui.idClose.hidden = identityRequired;
+    ui.reset.hidden = identityRequired;
     if (ui.survey.open) ui.survey.close();
     ui.idInput.value = state.participant || '';
     describeParticipant();
@@ -366,6 +372,7 @@
           conditions = {};
         }
         state = next;
+        identityRequired = false;
         ui.identity.close();
         ui.issue.textContent = '';
         refresh(true, reset, adopt);
@@ -507,6 +514,7 @@
       }
     });
     refresh(true);
+    openParticipant(true);
     return snapshot();
   }
 
