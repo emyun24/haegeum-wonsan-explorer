@@ -48,6 +48,7 @@ h1 { font-size: clamp(1.5rem, 3.3vw, 2.12rem); line-height: 1.25; letter-spacing
 .intro p { color: var(--muted); margin-top: 4px; letter-spacing: -.025em; }
 h2 { font-size: 1.21rem; letter-spacing: -.04em; line-height: 1.4; }
 h3 { font-size: 1.04rem; letter-spacing: -.025em; }
+#baseline h3 { font-size: .9rem; line-height: 1.4; font-weight: 660; letter-spacing: 0; }
 summary { min-height: 44px; display: flex; align-items: center; color: var(--accent); font-weight: 660; }
 summary::-webkit-details-marker { display: none; }
 .guide-panel, .stage { border: 1px solid var(--rule); border-radius: 9px; }
@@ -67,9 +68,10 @@ summary::-webkit-details-marker { display: none; }
 .drawing { display: grid; place-items: center; min-width: 0; }
 .drawing img { display: block; width: 100%; max-width: 254px; height: auto; }
 figcaption h2 { font-size: 1.08rem; margin: 1px 0 4px; }
-figcaption p, .result-meta, #note-instruction, .record-note p { color: var(--muted); font-size: .91rem; line-height: 1.6; }
+figcaption p, .result-meta, #record-overview, #note-instruction, .record-note p { color: var(--muted); font-size: .91rem; line-height: 1.6; }
 .stage { background: white; margin-top: 9px; padding: 14px 17px; scroll-margin-top: 8px; }
 .stage-head { display: flex; gap: 9px; align-items: center; margin-bottom: 9px; }
+#target-panel .stage-head { margin-bottom: 12px; }
 .num { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-size: .91rem; line-height: 1; font-weight: 700; color: var(--accent); border-right: 1px solid var(--rule); padding-right: 9px; }
 .filter-strip, .target-fields { display: grid; gap: clamp(12px, 1.8vw, 22px); align-items: end; }
 .filter-strip { grid-template-columns: 1fr 1fr minmax(125px,.8fr) auto; }
@@ -91,7 +93,8 @@ figcaption p, .result-meta, #note-instruction, .record-note p { color: var(--mut
 .primary:enabled:hover { background: var(--accent-hover); }
 .proceed { display: inline-flex; gap: 1.4rem; justify-content: center; align-items: center; }
 #taskbar, #settings-summary { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
-#taskbar { border-left: 3px solid var(--accent); background: var(--accent-soft); margin: 9px 0 0; padding: 6px 13px; color: var(--ink); font-size: .92rem; }
+#taskbar { border: 1px solid var(--accent); border-left-width: 4px; border-radius: 8px; background: var(--accent-soft); margin: 8px 0; padding: 10px 13px; color: var(--ink); font-size: .92rem; line-height: 1.5; }
+#taskbar b { flex: none; color: var(--accent); white-space: nowrap; }
 #conditions-panel:has(#conditions-form[hidden]) { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 18px; padding-block: 6px; }
 #conditions-panel:has(#conditions-form[hidden]) .stage-head { margin: 0; }
 #settings-summary { justify-content: space-between; flex-wrap: nowrap; color: var(--muted); font-size: .9rem; }
@@ -158,7 +161,9 @@ audio { display: block; width: 100%; max-width: 720px; margin: .3rem 0; }
   figcaption p { font-size: .82rem; line-height: 1.5; }
   .stage { padding: 8px 10px; margin-top: 7px; }
   .stage-head { gap: 6px; margin-bottom: 5px; }
+  #target-panel .stage-head { margin-bottom: 12px; }
   .stage-head h2 { font-size: 1.08rem; }
+  #baseline h3 { font-size: .84rem; }
   .num { font-size: .84rem; padding-right: 7px; }
   .filter-strip { gap: 6px 8px; }
   .filter-strip legend, .thickness-field > label { margin-bottom: 2px; font-size: .84rem; }
@@ -166,6 +171,7 @@ audio { display: block; width: 100%; max-width: 720px; margin: .3rem 0; }
   .choice span { min-height: 36px; font-size: .88rem; }
   .unit-input { height: 38px; }
   #take-progress { font-size: .82rem; }
+  #taskbar { gap: 6px; padding: 8px 10px; font-size: .86rem; }
   #conditions-panel:has(#conditions-form[hidden]) { grid-template-columns: 1fr auto; gap: 0 6px; }
   #conditions-panel:has(#conditions-form[hidden]) .stage-head { grid-column: 1; grid-row: 1; }
   #settings-summary { display: contents; }

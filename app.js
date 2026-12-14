@@ -96,7 +96,7 @@
     byId('conditions-form').hidden=true; byId('settings-summary').hidden=byId('record-panel').hidden=false;
     byId('conditions-value').textContent='박 원산 '+c.current+' mm · 위치 '+c.location+' · '+pitch(c.position)+' 포지션';
     byId('note-instruction').textContent='유현 '+pitch(c.position)+' → 중현 '+(c.position==='Ed'?'A♭':'D♭')+
-      ' 순서로 1지를 연주하세요. 다섯 번 모두 조용한 곳에서 마이크와의 거리를 일정하게 유지해 주세요.';
+      ' 순서로 1지를 연주하세요. 조용한 곳에서 마이크와의 거리를 일정하게 유지해 주세요.';
     updateStudy();
   }
   byId('conditions-form').addEventListener('submit', e => {

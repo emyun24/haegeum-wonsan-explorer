@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#354f80">
   <title>해금의 원산 선택 지원을 위한 소리 탐색 애플리케이션 연구</title>
-  <link rel="stylesheet" href="style.css?v=mobilecompact3"><link rel="stylesheet" href="charts.css?v=listen3"><link rel="stylesheet" href="recordings.css?v=mobilecompact2">
+  <link rel="stylesheet" href="style.css?v=mobilecompact5"><link rel="stylesheet" href="charts.css?v=listen3"><link rel="stylesheet" href="recordings.css?v=mobilecompact2">
 </head>
 <body>
   <header class="sitehead"><div class="mast">
@@ -27,7 +27,6 @@
           <figcaption><h2>원산 두께</h2><p>복판에 닿는 원산의 위끝에서 아래끝까지를 mm로 잽니다.</p></figcaption></figure>
       </div>
     </details>
-    <aside id="taskbar" hidden aria-live="polite"><b id="step"></b><span id="task-text"></span></aside>
     <section id="conditions-panel" class="stage" aria-labelledby="settings-heading">
       <div class="stage-head"><span class="num" aria-hidden="true">01</span><h2 id="settings-heading">녹음 조건 선택</h2></div>
       <form id="conditions-form">
@@ -49,12 +48,14 @@
       <div id="settings-summary" hidden><strong id="conditions-value"></strong><button type="button" id="edit-settings">조건 변경</button></div>
     </section>
     <section id="record-panel" class="stage" aria-labelledby="record-heading" hidden>
-      <div class="stage-head"><span class="num" aria-hidden="true">02</span><h2 id="record-heading" tabindex="-1">내 악기 녹음</h2><span id="take-progress">0 / 5회</span></div>
+      <div class="stage-head"><span class="num" aria-hidden="true">02</span><h2 id="record-heading" tabindex="-1">연주 녹음 및 파일 업로드</h2><span id="take-progress">0 / 5회</span></div>
+      <p id="record-overview">같은 조건으로 다섯 번 연주해 녹음하거나, 준비한 녹음 파일을 업로드해 주세요.</p>
       <p id="note-instruction"></p><div id="takes"></div>
       <div class="build-row"><button class="primary" id="build" type="button" disabled>현재 두께 기준음 만들기</button>
         <span id="base-status" role="status" class="status"></span></div>
       <details class="record-note"><summary>녹음과 그래프는 어디에 저장되나요?</summary><p>녹음은 이 기기에서 처리합니다. 참여자 번호를 설정하면 실험을 이어갈 수 있도록 현재 두께 기준음을 이 브라우저에 임시 저장합니다. 두 번째 설문을 제출하거나 해당 과업을 초기화하면 기준음은 삭제합니다.</p><p>과업 중 만든 예측음의 두께 조건과 주파수별 그래프 수치는 참여자 번호 및 설문 응답과 함께 이 브라우저에 저장됩니다. 두 번째 설문을 마치면 그래프가 담긴 엑셀 파일을 내려받습니다. 녹음 파일과 예측음은 결과 파일에 포함되지 않습니다.</p></details>
     </section>
+    <aside id="taskbar" hidden aria-live="polite" aria-label="현재 과업 안내"><b id="step"></b><span id="task-text"></span></aside>
     <section id="target-panel" class="stage" aria-labelledby="target-heading" hidden>
       <div class="stage-head"><span class="num" aria-hidden="true">03</span><h2 id="target-heading" tabindex="-1">목표 두께 선택</h2></div>
       <form id="generate-form"><div class="target-fields">
@@ -71,6 +72,6 @@
     </section>
     <div id="study-panel"><div id="study-controls"></div></div>
   </main>
-  <script id="bank-script" src="bank.js"></script><script id="engine-script" src="dsp.js?v=listen3"></script><script src="recordings.js?v=listen3"></script><script src="charts.js?v=listen3"></script><script src="field-cache.js?v=graphs1"></script><script src="graph-export.js?v=seq2"></script><script src="report-workbook.js?v=excel1"></script><script src="session.js?v=mobilecompact2"></script><script src="app.js?v=baseline-note1"></script>
+  <script id="bank-script" src="bank.js"></script><script id="engine-script" src="dsp.js?v=listen3"></script><script src="recordings.js?v=listen3"></script><script src="charts.js?v=listen3"></script><script src="field-cache.js?v=graphs1"></script><script src="graph-export.js?v=seq2"></script><script src="report-workbook.js?v=excel1"></script><script src="session.js?v=mobilecompact2"></script><script src="app.js?v=record-step2"></script>
 </body>
 </html>
