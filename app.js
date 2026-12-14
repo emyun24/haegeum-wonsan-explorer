@@ -104,10 +104,15 @@
     revealStage(byId('record-panel'),byId('record-heading'));
   });
   byId('edit-settings').addEventListener('click',() => {
-    if ((count || baseline) && !confirm('녹음 조건을 바꾸면 이 기준음과 다섯 녹음, 예측 결과를 다시 만듭니다. 조건을 변경할까요?')) return;
+    if ((count || baseline) && !confirm(
+      '기존 녹음 '+count+'회는 유지되고 기준음과 예측 결과는 초기화됩니다. 녹음 당시 조건이 수정할 조건과 다르면 해당 회차를 다시 녹음해 주세요. 조건을 변경할까요?'
+    )) return;
     const old=config;
     if (study?.participant) FieldCache.remove(study.participant,study.sessionId).catch(()=>{});
-    clearAll();
+    clearOutputs();
+    config=null;
+    byId('record-panel').hidden=byId('settings-summary').hidden=true;
+    byId('conditions-form').hidden=false;
     setConditionChoices(old);
     updateStudy(); revealStage(byId('conditions-panel'),conditionsForm.querySelector('input:checked'));
   });
