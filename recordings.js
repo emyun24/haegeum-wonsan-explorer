@@ -277,7 +277,7 @@
         view.fileName.title = take?.name || '';
         view.detail.textContent = take ? take.duration.toFixed(1) + '초' : 'M4A, WAV, MP3 등';
         view.record.disabled = !enabled || !!active;
-        view.record.lastElementChild.textContent = take ? '다시 녹음' : '녹음';
+        view.record.lastElementChild.textContent = take ? '다시 녹음' : '녹음 시작';
         view.upload.disabled = view.fileInput.disabled = !enabled || !!active;
         view.upload.lastElementChild.textContent = take ? '파일 교체' : '파일 업로드';
         view.remove.hidden = !take;
