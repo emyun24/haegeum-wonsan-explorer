@@ -8,6 +8,7 @@
   let storageScope;
   let state;
   let host;
+  let participantButton;
   let changed;
   let preparedPredictions;
   let ready = false;
@@ -255,6 +256,9 @@
       survey: byId('seq-dialog'), surveyForm: byId('seq-form'), surveyTitle: byId('seq-title'), surveyButton: byId('seq-submit'), surveyError: byId('seq-error'),
     };
     ui.idClose.addEventListener('click', () => ui.identity.close());
+    ui.identity.addEventListener('close', () => {
+      if (participantButton) participantButton.hidden = !state?.participant;
+    });
     ui.identity.addEventListener('cancel', event => { if (identityRequired) event.preventDefault(); });
     byId('seq-close').addEventListener('click', () => ui.survey.close());
     ui.finish.addEventListener('click', () => finishTask('completed'));
@@ -303,6 +307,7 @@
 
   function openParticipant(required = false) {
     if (!ui || ui.identity.open) return;
+    if (participantButton) participantButton.hidden = true;
     identityRequired = !!required;
     ui.idClose.hidden = identityRequired;
     ui.reset.hidden = identityRequired;
@@ -490,6 +495,7 @@
     if (host) return snapshot();
     host = document.getElementById('study-controls');
     if (!host) throw new Error('연구 진행 영역을 찾을 수 없습니다.');
+    participantButton = document.getElementById('participant');
     changed = onChange;
     preparedPredictions = getPreparedPredictions;
     [storage, storageScope] = chooseStorage();
