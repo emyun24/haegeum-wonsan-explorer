@@ -52,7 +52,7 @@
     const current = config?.current ?? study.responses[0]?.sourceMm;
     const targets = taskTargets(current);
     const second = study.task === 2;
-    byId('taskbar').hidden = !study.participant || !baseline || byId('target-panel').hidden;
+    byId('taskbar').hidden = !baseline || byId('target-panel').hidden;
     byId('study-panel').dataset.active = String(!!study.participant || !!config);
     byId('step').textContent = study.phase === 'done' ? '완료' : '과업 '+ study.task +' / 2';
     byId('task-text').textContent = study.phase === 'done' ? '두 과업의 응답을 저장했습니다.' :
