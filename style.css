@@ -34,6 +34,7 @@ button:focus-visible, summary:focus-visible, input:focus-visible, audio:focus-vi
 .mast, main { width: min(1096px, calc(100% - 64px)); margin-inline: auto; }
 .mast { min-height: 54px; padding-block: 5px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { min-width: 0; display: flex; align-items: center; gap: 13px; font-size: .96rem; font-weight: 650; letter-spacing: -.025em; }
+.mobile-title-break { display: none; }
 .mark { width: 34px; height: 34px; flex: none; display: flex; align-items: center; justify-content: center; gap: 3px; }
 .mark i { width: 3px; height: 10px; background: currentColor; border-radius: 5px; }
 .mark i:nth-child(2) { height: 19px; } .mark i:nth-child(3) { height: 29px; } .mark i:nth-child(4) { height: 16px; }
@@ -138,6 +139,7 @@ audio { display: block; width: 100%; max-width: 720px; margin: .3rem 0; }
   .mast, main { width: calc(100% - 28px); }
   .mast { min-height: 52px; gap: 9px; }
   .brand { font-size: .74rem; line-height: 1.35; gap: 7px; }
+  .mobile-title-break { display: block; }
   .mark { width: 22px; gap: 2px; }
   #participant { min-height: 36px; font-size: .69rem; padding: .26rem .42rem; }
   main { margin-block: 10px 22px; }
