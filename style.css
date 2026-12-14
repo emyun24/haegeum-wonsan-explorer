@@ -9,8 +9,9 @@
   --accent-soft: #eaf0f8;
   --surface-tint: #f3f5f9;
   --paper: #f7f8fa;
-  --rule: #d6dae1;
+  --rule: #cbd2dc;
   --border: #85909e;
+  --card-border: #c1cad6;
   --focus: #365fa0;
   font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   font-size: 16px; color: var(--ink); line-height: 1.55; word-break: keep-all;
@@ -49,7 +50,7 @@ h3 { font-size: 1.04rem; letter-spacing: -.025em; }
 #baseline h3 { font-size: .9rem; line-height: 1.4; font-weight: 660; letter-spacing: 0; }
 summary { min-height: 44px; display: flex; align-items: center; color: var(--accent); font-weight: 660; }
 summary::-webkit-details-marker { display: none; }
-.guide-panel, .stage { border: 1px solid var(--rule); border-radius: 9px; }
+.guide-panel, .stage { border: 1.5px solid var(--card-border); border-radius: 12px; }
 .guide-panel { background: white; overflow: hidden; }
 .guide-panel > summary {
   display: flex; justify-content: space-between; padding: 4px 16px; font-size: .86rem;
@@ -67,22 +68,22 @@ summary::-webkit-details-marker { display: none; }
 .drawing img { display: block; width: 100%; max-width: 254px; height: auto; }
 figcaption h2 { font-size: 1.08rem; margin: 1px 0 4px; }
 figcaption p, .result-meta, #record-overview, #note-instruction, .record-note p { color: var(--muted); font-size: .91rem; line-height: 1.6; }
-.stage { background: white; margin-top: 9px; padding: 14px 17px; scroll-margin-top: 8px; }
-.stage-head { display: flex; gap: 9px; align-items: center; margin-bottom: 9px; }
+.stage { background: white; margin-top: 12px; padding: 18px 21px; scroll-margin-top: 8px; box-shadow: 0 1px 3px rgb(32 44 60 / 5%); }
+.stage-head { display: flex; gap: 9px; align-items: center; margin-bottom: 14px; padding-bottom: 9px; border-bottom: 1px solid #e0e5ec; }
 .stage-head h1, .stage-head h2 { font-size: 1.21rem; letter-spacing: -.04em; line-height: 1.4; font-weight: 740; }
 #target-panel .stage-head { margin-bottom: 12px; }
 .num { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-size: .91rem; line-height: 1; font-weight: 700; color: var(--accent); border-right: 1px solid var(--rule); padding-right: 9px; }
-.setup-grid, .target-fields { display: grid; gap: 12px 18px; align-items: end; }
+.setup-grid, .target-fields { display: grid; gap: 16px 20px; align-items: end; }
 .setup-grid { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
 .setup-grid fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .thickness-field > label { padding: 0; margin: 0 0 4px; display: block; font-size: .9rem; font-weight: 660; line-height: 1.4; }
 .setup-grid legend { padding: 0; margin: 0 0 4px; display: block; font-size: .9rem; font-weight: 660; line-height: 1.4; }
 .setup-next-row { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(130px,.8fr) minmax(180px,1fr); gap: 12px; align-items: end; }
 .setup-next-row .proceed { min-height: 44px; }
-.setting-visual { display: grid; grid-template-columns: minmax(76px,112px) minmax(0,1fr); gap: 8px; align-items: center; margin: 5px 0 7px; min-width: 0; }
-.setting-visual img { display: block; width: 100%; max-height: 88px; object-fit: contain; }
-.setting-visual figcaption h3 { font-size: .86rem; margin-bottom: 2px; }
-.setting-visual figcaption p { color: var(--muted); font-size: .78rem; line-height: 1.4; }
+.setting-visual { display: grid; grid-template-columns: minmax(145px,188px) minmax(0,1fr); gap: 14px; align-items: center; margin: 8px 0 11px; min-width: 0; }
+.setting-visual img { display: block; width: 100%; max-height: 150px; object-fit: contain; }
+.setting-visual figcaption h3 { font-size: .94rem; margin-bottom: 3px; }
+.setting-visual figcaption p { color: var(--muted); font-size: .84rem; line-height: 1.5; }
 .chips { display: flex; gap: 6px; }
 .choice { position: relative; flex: 1; min-width: 0; cursor: pointer; }
 .choice input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; inset: 0; cursor: pointer; }
@@ -144,7 +145,9 @@ audio { display: block; width: 100%; max-width: 720px; margin: .3rem 0; }
 #study-panel:not([data-active="true"]) #study-controls > :not(dialog) { display: none; }
 @media (max-width: 840px) {
   .mast, main { width: calc(100% - 36px); }
-  .setup-grid { gap: 10px 14px; }
+  .setup-grid { gap: 13px 16px; }
+  .setting-visual { grid-template-columns: minmax(128px,156px) minmax(0,1fr); gap: 11px; }
+  .setting-visual img { max-height: 126px; }
 }
 @media (max-width: 560px) {
   .mast, main { width: calc(100% - 28px); }
@@ -156,16 +159,19 @@ audio { display: block; width: 100%; max-width: 720px; margin: .3rem 0; }
   main { margin-block: 10px 22px; }
   button { min-height: 36px; padding: .26rem .58rem; font-size: .9rem; }
   summary { min-height: 40px; }
-  .stage { padding: 8px 10px; margin-top: 7px; }
-  .stage-head { gap: 6px; margin-bottom: 5px; }
+  .stage { padding: 11px 12px; margin-top: 9px; border-radius: 11px; }
+  .stage-head { gap: 6px; margin-bottom: 10px; padding-bottom: 6px; }
   #target-panel .stage-head { margin-bottom: 12px; }
   .stage-head h1, .stage-head h2 { font-size: 1.08rem; }
   #baseline h3 { font-size: .84rem; }
   .num { font-size: .84rem; padding-right: 7px; }
-  .setup-grid { grid-template-columns: 1fr; gap: 10px; }
-  .setup-grid legend, .thickness-field > label { margin-bottom: 2px; font-size: .84rem; }
+  .setup-grid { grid-template-columns: 1fr; gap: 12px; }
+  .setup-grid legend, .thickness-field > label { margin-bottom: 4px; font-size: .84rem; }
   .setup-next-row { grid-template-columns: 1fr; gap: 8px; }
-  .setting-visual { grid-template-columns: minmax(88px,112px) minmax(0,1fr); }
+  .setting-visual { grid-template-columns: minmax(104px,124px) minmax(0,1fr); gap: 9px; margin-block: 6px 8px; }
+  .setting-visual img { max-height: 104px; }
+  .setting-visual figcaption h3 { font-size: .86rem; }
+  .setting-visual figcaption p { font-size: .76rem; }
   .chips { gap: 5px; }
   .choice span { min-height: 36px; font-size: .88rem; }
   .unit-input { height: 38px; }
@@ -173,6 +179,7 @@ audio { display: block; width: 100%; max-width: 720px; margin: .3rem 0; }
   #taskbar { gap: 6px; padding: 8px 10px; font-size: .86rem; }
   #conditions-panel:has(#conditions-form[hidden]) { grid-template-columns: 1fr auto; gap: 0 6px; }
   #conditions-panel:has(#conditions-form[hidden]) .stage-head { grid-column: 1; grid-row: 1; }
+  #conditions-panel:has(#conditions-form[hidden]) .stage-head { padding: 0; border: 0; }
   #settings-summary { display: contents; }
   #conditions-value { grid-column: 1; grid-row: 2; font-size: .82rem; }
   #edit-settings { grid-column: 2; grid-row: 1 / 3; }
