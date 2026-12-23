@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#354f80">
   <title>해금의 원산 선택 지원을 위한 소리 탐색 애플리케이션 연구</title>
-  <link rel="stylesheet" href="style.css?v=formflow3"><link rel="stylesheet" href="charts.css?v=listen3"><link rel="stylesheet" href="recordings.css?v=actionrefine2">
+  <link rel="stylesheet" href="style.css?v=mobile3"><link rel="stylesheet" href="charts.css?v=mobile3"><link rel="stylesheet" href="recordings.css?v=mobile3">
 </head>
 <body>
   <header class="sitehead"><div class="mast">
@@ -19,7 +19,7 @@
       <form id="conditions-form">
         <div class="setup-grid">
           <fieldset class="setup-location"><legend>원산 배치 위치</legend>
-            <figure class="setting-visual"><img src="guide-position.svg?v=guide2" alt="복판 정면. 위쪽의 짧은 점선은 위치 1, 복판 위에서 3분의 1을 지나는 선은 위치 2입니다.">
+            <figure class="setting-visual"><img src="guide-position.svg?v=guide3" alt="복판 정면. 위쪽의 짧은 점선은 위치 1, 복판 위에서 3분의 1을 지나는 선은 위치 2입니다.">
               <figcaption><h3>원산 위치</h3><p>위치 1은 복판 위쪽, 위치 2는 복판의 1/3 지점입니다.</p></figcaption></figure>
             <div class="chips">
             <label class="choice"><input type="radio" name="location-choice" value="1" required><span>위치 1</span></label>
@@ -30,7 +30,7 @@
             <label class="choice"><input type="radio" name="position-choice" value="Ad" required><span>A♭</span></label>
           </div></fieldset>
           <div class="setup-next-row"><div class="thickness-field"><label for="current">현재 원산 두께</label>
-            <figure class="setting-visual"><img src="guide-thickness.svg?v=guide2" alt="옆에서 본 복판과 원산. 복판 오른쪽에 닿은 원산의 위끝과 아래끝 사이를 두께로 표시했습니다.">
+            <figure class="setting-visual"><img src="guide-thickness.svg?v=guide3" alt="옆에서 본 복판과 원산. 복판 오른쪽에 닿은 원산의 위끝과 아래끝 사이를 두께로 표시했습니다.">
               <figcaption><h3>두께(mm)</h3><p>복판에 닿는 원산의 위끝부터 아래끝까지 잽니다.</p></figcaption></figure>
             <div class="unit-input"><input required id="current" type="number" min="5" max="10" step="any" placeholder="5–10" inputmode="decimal" aria-label="현재 원산 두께 (mm)"><span>mm</span></div>
           </div>
@@ -55,15 +55,18 @@
           <input type="number" id="target" min="5" max="10" step="any" required inputmode="decimal" aria-label="들어볼 원산 두께 (mm)"><span>mm</span></div></div>
         <div class="slider-field"><label class="visually-hidden" for="slider">목표 두께 조절 (mm)</label>
           <input type="range" id="slider" min="5" max="10" step="0.1" value="5"><div class="ruler-labels" aria-hidden="true"><span>5 mm</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10 mm</span></div></div>
-        <button id="generate" class="primary" type="submit">예측음 만들기</button>
+        <button id="generate" class="primary" type="submit">소리 생성하기</button>
       </div><p id="status" class="status" role="status"></p></form>
       <section id="listening-panel" class="comparison" aria-labelledby="listen-heading" hidden>
-        <h3 id="listen-heading">기준음과 예측음</h3>
-        <div id="baseline"></div><div id="results"></div>
+        <h3 id="listen-heading">소리 비교</h3>
+        <p class="result-meta">원본과 생성한 소리를 번갈아 들어보세요.</p>
+        <div class="sound-list"><div id="baseline"></div><div id="results"></div></div>
+        <div id="original-extra"></div>
+        <div id="graphs"></div>
       </section>
     </section>
     <div id="study-panel"><div id="study-controls"></div></div>
   </main>
-  <script id="bank-script" src="bank.js"></script><script id="engine-script" src="dsp.js?v=listen3"></script><script src="recordings.js?v=actionrefine2"></script><script src="charts.js?v=listen3"></script><script src="field-cache.js?v=graphs1"></script><script src="graph-export.js?v=seq2"></script><script src="report-workbook.js?v=excel1"></script><script src="session.js?v=participant-gate3"></script><script src="app.js?v=resulttitles1"></script>
+  <script id="bank-script" src="bank.js"></script><script id="engine-script" src="dsp.js?v=listen3"></script><script src="recordings.js?v=mobile3"></script><script src="charts.js?v=mobile3"></script><script src="field-cache.js?v=graphs1"></script><script src="graph-export.js?v=seq2"></script><script src="report-workbook.js?v=excel1"></script><script src="session.js?v=mobile3"></script><script src="app.js?v=mobile3"></script>
 </body>
 </html>

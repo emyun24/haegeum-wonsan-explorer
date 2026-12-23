@@ -56,7 +56,7 @@
 .hc-legend { display: flex; flex-wrap: wrap; gap: .35rem 1rem; justify-content: flex-end; list-style: none; margin: 0 0 0 auto; max-width: 100%; padding: 0; }
 .hc-legend li { align-items: center; color: var(--hc-secondary); display: flex; font-size: .875rem; gap: .4rem; line-height: 1.5; margin: 0; }
 .hc-swatch { display: block; flex: 0 0 auto; height: .75rem; width: 1.625rem; }
-.hc-ylabel, .hc-xlabel { color: var(--hc-secondary); font-size: .8125rem; line-height: 1.5; }
+.hc-ylabel, .hc-xlabel { color: var(--hc-secondary); font-size: .875rem; line-height: 1.5; }
 .hc-xlabel { text-align: right; }
 .hc-plot { display: block; font-family: inherit; overflow: visible; width: 100%; }
 .hc-tick { fill: var(--hc-secondary); font-family: inherit; font-size: 12px; font-variant-numeric: tabular-nums; }

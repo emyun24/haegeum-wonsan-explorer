@@ -116,6 +116,7 @@
   function init(container, {onChange = () => {}} = {}) {
     const takes = Array(takeCount).fill(null);
     let selected = 0;
+    let latest = -1; // 방금 녹음하거나 업로드한 회차. 칸의 굵은 테두리로 알린다.
     let active = null;
     let enabled = true;
     const playerUrls = Array(takeCount).fill(null);
@@ -139,7 +140,6 @@
           <button type="button" data-action="upload"><svg class="fr-action-svg" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 12.5v4h12v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>파일 업로드</span></button>
           <input type="file" hidden>
           <button type="button" data-action="delete" hidden>삭제</button>
-          <button type="button" data-action="next" hidden>다음 회차 →</button>
         </div>
         <div class="fr-playback" hidden><strong>듣기</strong><audio class="fr-player" controls preload="metadata"></audio></div>
         <div class="fr-console" data-phase="idle" hidden>
@@ -159,7 +159,7 @@
         fileName: row.querySelector('.fr-file-name'), detail: row.querySelector('.fr-file-detail'),
         record: row.querySelector('[data-action="record"]'), upload: row.querySelector('[data-action="upload"]'),
         fileInput: row.querySelector('input[type=file]'), remove: row.querySelector('[data-action="delete"]'),
-        next: row.querySelector('[data-action="next"]'), playback: row.querySelector('.fr-playback'), player: row.querySelector('audio'),
+        playback: row.querySelector('.fr-playback'), player: row.querySelector('audio'),
         console: row.querySelector('.fr-console'), heading: row.querySelector('.fr-heading'),
         consoleState: row.querySelector('.fr-state'), time: row.querySelector('.fr-time'), waveform: row.querySelector('.fr-wave'),
         pause: row.querySelector('[data-action="pause"]'), stop: row.querySelector('[data-action="stop"]'), cancel: row.querySelector('[data-action="cancel"]'),
@@ -174,10 +174,6 @@
       });
       view.remove.addEventListener('click', () => {
         if (takes[index] && window.confirm((index + 1) + '회차 녹음을 삭제할까요?')) { discard(index); announce('녹음을 삭제했습니다.'); notify(); }
-      });
-      view.next.addEventListener('click', () => {
-        const nextIndex = nextEmptyTake();
-        if (nextIndex >= 0) { choose(nextIndex); rowViews[nextIndex]?.select.focus(); rowViews[nextIndex]?.row.scrollIntoView({block:'nearest',behavior:'smooth'}); }
       });
       view.pause.addEventListener('click', () => togglePause(index));
       view.stop.addEventListener('click', () => { if (active?.index === index) stopRecording(active); });
@@ -194,11 +190,6 @@
       selected = index;
       announce('');
       render();
-    }
-
-    function nextEmptyTake() {
-      const following = takes.findIndex((take, index) => index > selected && !take);
-      return following >= 0 ? following : takes.indexOf(null);
     }
 
     function elapsed(op) {
@@ -263,12 +254,15 @@
     function render() {
       const label = {permission:'마이크 권한 확인', recording:'녹음 중', paused:'일시정지', decoding:'녹음 확인 중', restoring:'불러오는 중'};
       const paused = active?.phase === 'paused', recording = active?.phase === 'recording';
-      const nextIndex = nextEmptyTake();
+      if (!takes[latest]) latest = takes.map(Boolean).lastIndexOf(true);
       rowViews.forEach((view, i) => {
         const take = takes[i], activeHere = active?.index === i, phase = activeHere ? active.phase : 'idle';
         const stateText = activeHere ? label[phase] || '녹음 중' : take ? '파일 등록됨' : '녹음 전';
         view.row.dataset.selected = String(i === selected);
         view.row.dataset.filled = String(!!take);
+        const current = active ? activeHere : i === latest;
+        view.row.dataset.current = String(current);
+        if (current) view.row.setAttribute('aria-current', 'true'); else view.row.removeAttribute('aria-current');
         view.select.setAttribute('aria-pressed', String(i === selected));
         view.select.setAttribute('aria-label', (i + 1) + '회차 선택 · ' + stateText);
         view.select.disabled = !!active;
@@ -300,8 +294,6 @@
         view.stop.disabled = !enabled || !activeHere || !(recording || paused);
         view.cancel.hidden = !activeHere || phase === 'restoring';
         view.cancel.disabled = !activeHere;
-        view.next.hidden = !enabled || !take || nextIndex < 0 || !!active || i !== selected;
-        if (!view.next.hidden) view.next.textContent = (nextIndex + 1) + '회차로 이동 →';
       });
       drawDisplay();
     }
@@ -369,6 +361,7 @@
         take.url = samplesToUrl(take.samples);
         discard(op.index);
         takes[op.index] = take;
+        latest = op.index;
         // render() updates the recorder's live status and marks the completed take.
         finish(op);
       } catch (error) {
