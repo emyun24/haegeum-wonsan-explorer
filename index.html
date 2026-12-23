@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#354f80">
   <title>해금의 원산 선택 지원을 위한 소리 탐색 애플리케이션 연구</title>
-  <link rel="stylesheet" href="style.css?v=mobile3"><link rel="stylesheet" href="charts.css?v=mobile3"><link rel="stylesheet" href="recordings.css?v=mobile3">
+  <link rel="stylesheet" href="style.css?v=mobile5"><link rel="stylesheet" href="charts.css?v=mobile3"><link rel="stylesheet" href="recordings.css?v=mobile3">
 </head>
 <body>
   <header class="sitehead"><div class="mast">
-    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <div class="brand"><svg class="mark" viewBox="38 30 466 403" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M85 386L185 225L286 326L333 261" stroke-width="29"/><g fill="currentColor" stroke="none"><circle cx="85" cy="386" r="45"/><circle cx="185" cy="225" r="45"/><circle cx="286" cy="326" r="45"/></g><circle cx="388" cy="188" r="41" stroke-width="28"/><path d="M428 188V47C432 86 484 88 478 148" stroke-width="29"/></svg>
       <span>해금의 원산 선택 지원을 위한<br class="mobile-title-break"> 소리 탐색 애플리케이션 연구</span></div>
     <button id="participant" type="button" aria-haspopup="dialog" hidden>참여자 번호 설정</button>
   </div></header>
@@ -19,7 +19,7 @@
       <form id="conditions-form">
         <div class="setup-grid">
           <fieldset class="setup-location"><legend>원산 배치 위치</legend>
-            <figure class="setting-visual"><img src="guide-position.svg?v=guide3" alt="복판 정면. 위쪽의 짧은 점선은 위치 1, 복판 위에서 3분의 1을 지나는 선은 위치 2입니다.">
+            <figure class="setting-visual"><img src="guide-position.svg?v=guide4" alt="복판 정면. 위쪽의 짧은 점선은 위치 1, 복판 위에서 3분의 1을 지나는 선은 위치 2입니다.">
               <figcaption><h3>원산 위치</h3><p>위치 1은 복판 위쪽, 위치 2는 복판의 1/3 지점입니다.</p></figcaption></figure>
             <div class="chips">
             <label class="choice"><input type="radio" name="location-choice" value="1" required><span>위치 1</span></label>
@@ -30,7 +30,7 @@
             <label class="choice"><input type="radio" name="position-choice" value="Ad" required><span>A♭</span></label>
           </div></fieldset>
           <div class="setup-next-row"><div class="thickness-field"><label for="current">현재 원산 두께</label>
-            <figure class="setting-visual"><img src="guide-thickness.svg?v=guide3" alt="옆에서 본 복판과 원산. 복판 오른쪽에 닿은 원산의 위끝과 아래끝 사이를 두께로 표시했습니다.">
+            <figure class="setting-visual"><img src="guide-thickness.svg?v=guide4" alt="옆에서 본 복판과 원산. 복판 오른쪽에 닿은 원산의 위끝과 아래끝 사이를 두께로 표시했습니다.">
               <figcaption><h3>두께(mm)</h3><p>복판에 닿는 원산의 위끝부터 아래끝까지 잽니다.</p></figcaption></figure>
             <div class="unit-input"><input required id="current" type="number" min="5" max="10" step="any" placeholder="5–10" inputmode="decimal" aria-label="현재 원산 두께 (mm)"><span>mm</span></div>
           </div>

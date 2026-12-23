@@ -36,10 +36,10 @@ button:focus-visible, summary:focus-visible, input:focus-visible, audio:focus-vi
 .mast { min-height: 54px; padding-block: 5px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { min-width: 0; display: flex; align-items: center; gap: 13px; font-size: .96rem; font-weight: 650; letter-spacing: -.025em; }
 .mobile-title-break { display: none; }
-.mark { width: 34px; height: 34px; flex: none; display: flex; align-items: center; justify-content: center; gap: 3px; }
-.mark i { width: 3px; height: 10px; background: currentColor; border-radius: 5px; }
-.mark i:nth-child(2) { height: 19px; } .mark i:nth-child(3) { height: 29px; } .mark i:nth-child(4) { height: 16px; }
-#participant { flex: none; font-size: .86rem; background: #fff; color: var(--accent-hover); border-color: #fff; }
+.mark { flex: none; width: auto; height: 34px; }
+#participant { position: relative; flex: none; min-height: 32px; padding: .15rem .65rem; border-radius: 7px; font-size: .8125rem; line-height: 1.4; background: #fff; color: var(--accent-hover); border-color: #fff; }
+/* 보이는 크기는 작아도 누르는 영역은 위아래로 넉넉하게 둔다. */
+#participant::after { content: ""; position: absolute; inset: -7px -6px; }
 #participant:hover { background: var(--accent-soft); }
 #participant:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 main { margin-block: clamp(14px, 2vw, 24px) 28px; }
@@ -153,11 +153,11 @@ audio { display: block; width: 100%; max-width: 720px; margin: .3rem 0; }
 }
 @media (max-width: 560px) {
   .mast, main { width: calc(100% - 28px); }
-  .mast { min-height: 52px; gap: 9px; }
+  .mast { min-height: 54px; gap: 9px; }
   .brand { font-size: .8125rem; line-height: 1.35; gap: 7px; }
   .mobile-title-break { display: block; }
-  .mark { width: 22px; gap: 2px; }
-  #participant { min-height: 44px; font-size: .875rem; padding: .26rem .6rem; }
+  .mark { height: 30px; margin-right: 2px; }
+  #participant { min-height: 30px; font-size: .75rem; padding: .1rem .55rem; }
   main { margin-block: 10px 22px; }
   button { min-height: 46px; padding: .35rem .7rem; font-size: .9375rem; }
   summary { min-height: 46px; }
