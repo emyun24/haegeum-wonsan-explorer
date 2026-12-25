@@ -9,9 +9,9 @@
     positionChoice.value = c.position;
     byId('current').value = c.current;
   }
-  function revealStage(section, focusTarget) {
+  function revealStage(section, focusTarget, block = 'start') {
     focusTarget.focus({preventScroll:true});
-    section.scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    section.scrollIntoView({block, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   }
   const make = (tag, text, cls) => {
     const e = document.createElement(tag);
@@ -194,7 +194,7 @@
       });
       panel.append(disclosure);
     }
-    byId('target-panel').hidden=byId('listening-panel').hidden=false;
+    byId('target-panel').hidden=false;
     setStatus('base-status',fromCache?'저장한 기준음을 불러왔습니다.':'현재 두께 기준음을 만들었습니다.');
     const goal=taskTargets(config.current)[study?.task===2?1:0];
     setTarget(goal);
@@ -239,7 +239,7 @@
     const feedback=make('p',null,'status'),actualPlayer=make('div'); feedback.setAttribute('role','status');
     research.append(make('summary','연구자용 · 실제 목표 녹음과 비교'),explanation,file,feedback,actualPlayer);
     const item={report:predicted.report,generatedAt,url,actual:null,graph,research,root};
-    results.set(mm,item);
+    results.set(mm,item); byId('listening-panel').hidden=false;
     const draw=()=>HaegeumCharts.render(graph,item,item.actual);
     details.append(summary,graph,research);
     details.addEventListener('toggle',()=>{if(details.open)draw();});
@@ -263,15 +263,16 @@
         feedback.textContent='실제 목표 녹음을 그래프에 추가했습니다.';
       }catch(e){if(turn===attempt && results.get(mm)===item)feedback.textContent=e.message;}
     });
-    // 재생 줄은 위에 모으고 그래프는 그 아래에 같은 순서로 둔다.
+    // 생성한 소리를 순서대로 모으고 그래프는 그 아래에 같은 순서로 둔다.
     for (const [list,node] of [[byId('results'),root],[byId('graphs'),details]]) {
       const later=Array.from(list.children).find(item=>Number(item.dataset.order)>order);
       list.insertBefore(node,later || null);
     }
     return root;
   }
+  // 새 소리가 보일 만큼만 내려, 위쪽의 원본도 되도록 화면에 남긴다.
   function showComparison(card) {
-    revealStage(byId('listening-panel'),card.querySelector('h4'));
+    revealStage(card,card.querySelector('h4'),'nearest');
   }
   byId('generate-form').addEventListener('submit',async e=>{
     e.preventDefault();if(!baseline || job || study?.phase==='survey')return;
