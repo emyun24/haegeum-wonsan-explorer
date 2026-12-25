@@ -212,8 +212,7 @@
       <p id="study-hint" class="study-hint"></p>
       <div class="study-actions"><button id="study-finish" type="button" class="study-button"></button>
       <button id="study-stop" type="button" class="study-button" hidden>미완료로 과업 종료</button>
-      <button id="study-qr" type="button" class="study-button study-primary" hidden>결과 QR 보기</button>
-      <button id="study-download" type="button" class="study-button" hidden>그래프 엑셀 다운로드</button>
+      <button id="study-download" type="button" class="study-button" hidden>그래프 엑셀 다시 다운로드</button>
       <button id="study-csv" type="button" class="study-button" hidden>과업별 SEQ 요약 CSV 다운로드</button></div>
       <p id="study-notice" class="study-note" role="status"></p>
       <p id="study-issue" class="study-error" role="alert"></p>
@@ -250,7 +249,7 @@
     document.head.append(sheet);
     const byId = id => host.querySelector('#study-' + id);
     ui = {
-      issue: byId('issue'), hint: byId('hint'), notice: byId('notice'), finish: byId('finish'), download: byId('download'), csv: byId('csv'), qr: byId('qr'),
+      issue: byId('issue'), hint: byId('hint'), notice: byId('notice'), finish: byId('finish'), download: byId('download'), csv: byId('csv'),
       stop: byId('stop'), stopDialog: byId('stop-dialog'),
       identity: byId('id-dialog'), idForm: byId('id-form'), idInput: byId('id-input'), idError: byId('id-error'), idSummary: byId('id-summary'),
       apply: byId('id-apply'), reset: byId('reset'), idClose: byId('id-close'),
@@ -271,7 +270,6 @@
       ui.stopDialog.close();
       finishTask('incomplete');
     });
-    ui.qr.addEventListener('click', showQR);
     ui.download.addEventListener('click', () => downloadResults('xlsx'));
     ui.csv.addEventListener('click', downloadCSV);
     ui.idInput.addEventListener('input', describeParticipant);
@@ -282,12 +280,12 @@
 
   function render() {
     const done = state.phase === 'done';
-    ui.csv.hidden = ui.download.hidden = ui.qr.hidden = !done;
+    ui.csv.hidden = ui.download.hidden = !done;
     ui.finish.hidden = done;
     ui.finish.textContent = state.phase === 'survey' ? `T${state.task} 설문 계속하기` : `T${state.task} 과업 완료`;
     ui.stop.hidden = !(state.participant && state.phase === 'task' && !ready && conditions.attempted === true);
     ui.finish.disabled = !state.participant || done || (state.phase === 'task' && !ready);
-    ui.hint.textContent = done ? '두 과업의 응답을 저장했습니다. 결과 QR을 연구자에게 보여 주세요.' : state.phase === 'survey' ?
+    ui.hint.textContent = done ? '두 과업의 응답을 저장했습니다.' : state.phase === 'survey' ?
       '과업을 종료했습니다. 난이도 설문에 응답해 주세요.' : !state.participant ?
       '실험을 시작하려면 참여자 번호를 입력해 주세요.' : reason;
     ui.notice.textContent = storageScope === 'memory' ?
@@ -427,7 +425,7 @@
       ui.survey.dataset.token = token;
     }
     ui.surveyTitle.textContent = `T${state.task} 과업 난이도`;
-    ui.surveyButton.textContent = state.task === 1 ? '응답 저장 · 다음 과업' : '완료 · 결과 QR 보기';
+    ui.surveyButton.textContent = state.task === 1 ? '응답 저장 · 다음 과업' : '완료 · 그래프 엑셀 다운로드';
     ui.surveyError.textContent = '';
     if (!ui.survey.open) ui.survey.showModal();
   }
@@ -456,15 +454,9 @@
     reason = '';
     conditions = {};
     ui.survey.close();
+    if (state.phase === 'done') downloadResults('xlsx');
     refresh();
-    if (state.phase === 'done') { ui.qr.focus(); showQR(); }
-  }
-
-  // 결과는 QR로 연구자에게 넘긴다. QR을 만들 수 없으면 엑셀 파일로 대신한다.
-  function showQR() {
-    if (state?.phase !== 'done') return;
-    try { window.ResultQR.open(snapshot()); }
-    catch { showIssue('결과 QR을 만들 수 없습니다. 그래프 엑셀 다운로드를 눌러 주세요.'); }
+    if (state.phase === 'done') ui.download.focus();
   }
 
   function koreanTime(iso) {
@@ -494,7 +486,7 @@
       ui.issue.textContent = '';
       return true;
     } catch {
-      showIssue('응답은 저장되었습니다. ' + (workbook ? '그래프 엑셀 다운로드' : '과업별 SEQ 요약 CSV 다운로드') + '를 눌러 주세요.');
+      showIssue('응답은 저장되었습니다. ' + (workbook ? '그래프 엑셀 다시 다운로드' : '과업별 SEQ 요약 CSV 다운로드') + '를 눌러 주세요.');
       return false;
     }
   }

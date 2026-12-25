@@ -36,7 +36,7 @@ button:focus-visible, summary:focus-visible, input:focus-visible, audio:focus-vi
 .mast { min-height: 54px; padding-block: 5px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { min-width: 0; display: flex; align-items: center; gap: 13px; font-size: .96rem; font-weight: 650; letter-spacing: -.025em; }
 .mobile-title-break { display: none; }
-.mark { flex: none; width: auto; height: 28px; }
+.mark { flex: none; width: auto; height: 34px; }
 #participant { position: relative; flex: none; min-height: 32px; padding: .15rem .65rem; border-radius: 7px; font-size: .8125rem; line-height: 1.4; background: #fff; color: var(--accent-hover); border-color: #fff; }
 /* 보이는 크기는 작아도 누르는 영역은 위아래로 넉넉하게 둔다. */
 #participant::after { content: ""; position: absolute; inset: -7px -6px; }
@@ -124,10 +124,6 @@ figcaption p, .result-meta, #record-overview, #note-instruction, .record-note p 
 .sound { border-top: 1px solid var(--rule); padding: 10px 0 12px; }
 .sound h4 { margin: 0; font-size: 1.04rem; line-height: 1.5; font-weight: 700; letter-spacing: -.025em; }
 .sound h4:focus { outline: none; }
-.result { scroll-margin-block: 8px 14px; }
-/* 예측: 원본 → 두께 → 생성 → 비교 순서로 내려간다. */
-#baseline .sound { border-top: 0; padding: 4px 0 6px; }
-#generate-form { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 12px; }
 .original-take { margin-top: 5px; border: 1px solid var(--accent); border-radius: 7px; padding: 0 10px; background: transparent; }
 .original-take summary { color: var(--accent); font-size: .88rem; min-height: 44px; }
 .original-take summary::before { content: '›'; display: inline-block; margin-right: .5rem; }
@@ -160,7 +156,7 @@ audio { display: block; width: 100%; max-width: 720px; margin: .3rem 0; }
   .mast { min-height: 54px; gap: 9px; }
   .brand { font-size: .8125rem; line-height: 1.35; gap: 7px; }
   .mobile-title-break { display: block; }
-  .mark { height: 25px; margin-right: 1px; }
+  .mark { height: 30px; margin-right: 2px; }
   #participant { min-height: 30px; font-size: .75rem; padding: .1rem .55rem; }
   main { margin-block: 10px 22px; }
   button { min-height: 46px; padding: .35rem .7rem; font-size: .9375rem; }
@@ -207,10 +203,3 @@ audio { display: block; width: 100%; max-width: 720px; margin: .3rem 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
-
-/* 결과 QR */
-#result-qr { width: min(30rem, calc(100vw - 12px)); }
-#result-qr-image { margin: 12px auto 0; max-width: min(100%, calc(100dvh - 270px)); }
-#result-qr-image canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-#result-qr-pages { display: flex; justify-content: center; align-items: center; gap: 14px; font-variant-numeric: tabular-nums; }
-#result-qr #result-qr-test { margin: 8px 0 0; }
