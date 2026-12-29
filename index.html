@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#354f80">
   <title>해금의 원산 선택 지원을 위한 소리 탐색 애플리케이션 연구</title>
-  <link rel="stylesheet" href="style.css?v=45"><link rel="stylesheet" href="charts.css?v=mobile3"><link rel="stylesheet" href="recordings.css?v=mobile3">
+  <link rel="stylesheet" href="style.css?v=48"><link rel="stylesheet" href="charts.css?v=410"><link rel="stylesheet" href="recordings.css?v=mobile3">
 </head>
 <body>
   <header class="sitehead"><div class="mast">
@@ -54,18 +54,15 @@
         <div class="thickness-field"><label for="target">들어볼 원산 두께</label><div class="unit-input">
           <input type="number" id="target" min="5" max="10" step="any" required inputmode="decimal" aria-label="들어볼 원산 두께 (mm)"><span>mm</span></div></div>
         <div class="slider-field"><label class="visually-hidden" for="slider">목표 두께 조절 (mm)</label>
-          <input type="range" id="slider" min="5" max="10" step="0.1" value="5"><div class="ruler-labels" aria-hidden="true"><span>5 mm</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10 mm</span></div></div>
+          <input type="range" id="slider" min="5" max="10" step="0.1" value="5"><div class="ruler-labels" aria-hidden="true"><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div></div>
         <button id="generate" class="primary" type="submit">소리 생성하기</button>
       </div><p id="status" class="status" role="status"></p></form>
-      <section id="listening-panel" class="comparison" aria-labelledby="listen-heading" hidden>
-        <h3 id="listen-heading">소리 비교</h3>
-        <p class="result-meta">원본과 생성한 소리를 번갈아 들어보세요.</p>
+      <section id="listening-panel" class="comparison" aria-label="소리 비교" hidden>
         <div class="sound-list"><div id="baseline"></div><div id="results"></div></div>
-        <div id="graphs"></div>
       </section>
     </section>
     <div id="study-panel"><div id="study-controls"></div></div>
   </main>
-  <script id="bank-script" src="bank.js"></script><script id="engine-script" src="dsp.js?v=listen3"></script><script src="recordings.js?v=mobile3"></script><script src="charts.js?v=mobile3"></script><script src="field-cache.js?v=graphs1"></script><script src="graph-export.js?v=seq2"></script><script src="report-workbook.js?v=excel1"></script><script src="qrcode.js?v=2"></script><script src="result-code.js?v=42"></script><script src="result-qr.js?v=47"></script><script src="session.js?v=42"></script><script src="app.js?v=46"></script>
+  <script id="bank-script" src="bank.js"></script><script id="engine-script" src="dsp.js?v=listen3"></script><script src="recordings.js?v=mobile3"></script><script src="charts.js?v=413"></script><script src="field-cache.js?v=graphs1"></script><script src="graph-export.js?v=seq2"></script><script src="report-workbook.js?v=excel1"></script><script src="qrcode.js?v=2"></script><script src="result-code.js?v=42"></script><script src="result-qr.js?v=47"></script><script src="session.js?v=42"></script><script src="app.js?v=48"></script>
 </body>
 </html>

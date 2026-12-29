@@ -80,7 +80,7 @@
       if (item.actualUrl) URL.revokeObjectURL(item.actualUrl);
     }
     baseline=null; baselineUrl=null; restored=false; results.clear(); heard.clear();
-    for (const id of ['baseline','results','graphs']) byId(id).replaceChildren();
+    for (const id of ['baseline','results']) byId(id).replaceChildren();
     byId('target-panel').hidden=byId('listening-panel').hidden=true;
     setStatus('base-status',''); setStatus('status','');
   }
@@ -216,7 +216,6 @@
     root.classList.add('result');root.dataset.mm=mm;root.dataset.order=order;
     audio.addEventListener('playing',()=>{if(study?.participant && study.phase==='task'){heard.add(mm);updateStudy();}});
     const details=make('details',null,'graph-panel'), graph=make('div'), summary=make('summary',order+'. 생성된 예측음 그래프 보기 · '+mm+' mm');
-    details.dataset.order=order;
     const research=make('details',null,'research'); research.hidden=!!study?.participant && study.phase!=='done';
     const explanation=make('p','같은 악기, 같은 연주자, 위치 '+c.location+' · '+pitch(c.position)+' 포지션에서 실제로 '+mm+' mm 박 원산을 끼워 연주한 별도 녹음을 선택하세요.','result-meta');
     const file=make('input'); file.type='file'; file.accept='audio/*,.wav,.m4a,.mp3,.aac,.ogg,.webm,.flac';file.setAttribute('aria-label',mm+' mm 실제 목표 녹음');
@@ -247,15 +246,17 @@
         feedback.textContent='실제 목표 녹음을 그래프에 추가했습니다.';
       }catch(e){if(turn===attempt && results.get(mm)===item)feedback.textContent=e.message;}
     });
-    // 재생 줄은 위에 모으고 그래프는 그 아래에 같은 순서로 둔다.
-    for (const [list,node] of [[byId('results'),root],[byId('graphs'),details]]) {
-      const later=Array.from(list.children).find(item=>Number(item.dataset.order)>order);
-      list.insertBefore(node,later || null);
-    }
+    // 그래프는 자기 음원 바로 아래에 붙인다.
+    root.append(details);
+    const later=Array.from(byId('results').children).find(item=>Number(item.dataset.order)>order);
+    byId('results').insertBefore(root,later || null);
     return root;
   }
   function showComparison(card) {
-    revealStage(byId('listening-panel'),card.querySelector('h4'));
+    // 원본부터 보여 주되, 앞의 그래프가 펼쳐져 새 소리가 화면 밖이면 새 소리로 간다.
+    const panel=byId('listening-panel');
+    const far=card.querySelector('audio').getBoundingClientRect().bottom-panel.getBoundingClientRect().top>innerHeight;
+    revealStage(far?card:panel,card.querySelector('h4'));
   }
   byId('generate-form').addEventListener('submit',async e=>{
     e.preventDefault();if(!baseline || job || study?.phase==='survey')return;

@@ -57,7 +57,7 @@
     return svgElement("polygon", { ...attrs, points: `${x},${y-3.1} ${x-3},${y+2.3} ${x+3},${y+2.3}` });
   }
 
-  function makeFigure(title, yLabel, values, caption) {
+  function makeFigure(title, yLabel, values, caption, context) {
     const figure = element("figure", "hc-figure");
     const header = element("div", "hc-figure-header");
     const heading = element("h4", "hc-heading", title);
@@ -72,7 +72,7 @@
       legend.append(li);
     }
     const chart = svgElement("svg", { class: "hc-plot", role: "img",
-      "aria-label": [title, values.map(serie => serie.label).join(", "), caption].join(". ") });
+      "aria-label": [context + " " + title, values.map(serie => serie.label).join(", "), caption].join(". ") });
     header.append(heading, legend);
     figure.append(header, element("div", "hc-ylabel", yLabel), chart,
       element("div", "hc-xlabel", "주파수 (Hz · 로그 눈금)"), element("figcaption", "hc-caption", caption));
@@ -186,9 +186,11 @@
       const series = [baseline, prediction];
       if (actual) series.push({ kind: "measured", label: "목표 두께 실측음 · " + number.format(report.target_mm) + " mm",
         data: actual.notes[i].envelope_db });
-      const context = note.string + " " + note.label + " 음에서 ";
+      const context = note.string + " " + note.label;
       const envelope = makeFigure("주파수별 소리 분포", "상대 세기 (dB)", series,
-        context + "각 소리의 가장 강한 대역을 0 dB로 맞췄습니다. 선이 높을수록 그 소리에서 해당 대역이 상대적으로 강합니다. 원본은 같은 두께로 연주한 다섯 녹음의 평균 음색을 반영합니다.");
+        (actual ? "평균 차이가 작을수록 실측음의 주파수 분포에 가깝습니다. " :
+          "평균 차이는 " + count + "개 대역에서 두 선이 벌어진 정도를 평균한 값입니다. ") +
+        "각 소리에서 가장 강한 대역을 0 dB로 맞춰 소리의 구성을 비교합니다.", context);
       const metrics = element("dl", "hc-stats");
       if (actual) {
         metrics.append(bandDifference("원본과 목표 두께 실측음의 평균 차이", meanAbsDifference(note.input_db, actual.notes[i].envelope_db)),
@@ -196,14 +198,13 @@
       } else {
         metrics.append(bandDifference("원본과 생성한 소리의 평균 차이", meanAbsDifference(note.input_db, note.output_db)));
       }
-      const distanceText = actual
-        ? count + "개 대역에서 상대 세기 차이의 절댓값을 평균했습니다. 생성한 소리의 값이 원본의 값보다 작으면, 이 현에서는 생성한 소리의 주파수 분포가 목표 두께 실측음에 더 가깝습니다."
-        : count + "개 대역에서 원본과 생성한 소리의 상대 세기 차이를 절댓값으로 평균했습니다. 목표 두께로 연주한 실측 녹음을 추가하면 두 소리 각각이 실측음에 얼마나 가까운지 비교할 수 있습니다.";
+      // 수치는 그래프 바로 아래에, 설명은 그 다음에 한 덩어리로 둔다.
+      envelope.figure.querySelector("figcaption").before(metrics);
       const gainSeries = [{ kind: "gain", label: note.string + " 보정량", data: note.gain_db }];
       const adjustment = makeFigure("예측에 적용한 보정량", "보정량 (dB)", gainSeries,
-        "원본(" + number.format(report.source_mm) + " mm)으로 " + number.format(report.target_mm) +
-        " mm 소리를 생성할 때 적용한 값입니다. 양수는 키운 대역, 음수는 줄인 대역이고 0 dB는 그대로 둔 대역입니다. 전체 음량을 맞추기 전의 보정량을 표시합니다.");
-      body.replaceChildren(envelope.figure, metrics, element("p", "hc-distance-note", distanceText), adjustment.figure);
+        "보정량은 원본(" + number.format(report.source_mm) + " mm)을 " + number.format(report.target_mm) +
+        " mm 소리로 바꾸기 위해 대역마다 소리의 세기를 키우고 줄인 양입니다.", context);
+      body.replaceChildren(envelope.figure, adjustment.figure);
       if (comparison && !actual) body.append(element("p", "hc-caption", "실측 녹음과 주파수 또는 음 조건이 달라 실측 비교를 표시할 수 없습니다."));
       redraw = () => {
         const w = envelope.chart.getBoundingClientRect().width || body.clientWidth || 640;

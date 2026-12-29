@@ -120,14 +120,13 @@ figcaption p, .result-meta, #record-overview, #note-instruction, .record-note p 
 .record-note summary::before, .graph-panel > summary::before { content: '›'; margin-right: .5rem; display: inline-block; }
 .record-note[open] summary::before, .graph-panel[open] > summary::before { transform: rotate(90deg); }
 /* 원본 / 생성: 버튼처럼 보이지 않도록 글로만 구분한다. */
-.sound-list { margin-top: 8px; }
 .sound { border-top: 1px solid var(--rule); padding: 10px 0 12px; }
 .sound h4 { margin: 0; font-size: 1.04rem; line-height: 1.5; font-weight: 700; letter-spacing: -.025em; }
 .sound h4:focus { outline: none; }
 .sound audio + .result-meta { margin: 6px 0 0; }
+#baseline .sound { border-top: 0; padding-top: 0; }
 .comparison { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 12px; }
 .comparison { scroll-margin-top: 8px; }
-.comparison h3 { margin-bottom: 2px; font-size: 1.1rem; }
 .target-fields { grid-template-columns: minmax(120px, 180px) minmax(140px,1fr); }
 .slider-field { align-self: end; }
 #slider { display: block; width: 100%; height: 27px; margin: 0; accent-color: var(--accent); cursor: pointer; }
