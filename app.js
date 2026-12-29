@@ -19,7 +19,7 @@
     if (cls) e.className = cls;
     return e;
   };
-  let config = null, baseline = null, baselineUrl = null, originalUrl = null, study = null, recorder;
+  let config = null, baseline = null, baselineUrl = null, study = null, recorder;
   let epoch = 0, job = false, captureBusy = false, count = 0, attempted = false, restored = false;
   let previousSlots = [], restoration = 0, cancelCompute = null;
   const results = new Map(), heard = new Set();
@@ -75,13 +75,12 @@
   function clearOutputs() {
     epoch++; cancelCompute?.(); job=false;
     if (baselineUrl) URL.revokeObjectURL(baselineUrl);
-    if (originalUrl) URL.revokeObjectURL(originalUrl);
     for (const item of results.values()) {
       HaegeumCharts.render(item.graph,null); URL.revokeObjectURL(item.url);
       if (item.actualUrl) URL.revokeObjectURL(item.actualUrl);
     }
-    baseline=null; baselineUrl=null; originalUrl=null; restored=false; results.clear(); heard.clear();
-    for (const id of ['baseline','results','original-extra','graphs']) byId(id).replaceChildren();
+    baseline=null; baselineUrl=null; restored=false; results.clear(); heard.clear();
+    for (const id of ['baseline','results','graphs']) byId(id).replaceChildren();
     byId('target-panel').hidden=byId('listening-panel').hidden=true;
     setStatus('base-status',''); setStatus('status','');
   }
@@ -175,25 +174,10 @@
       (globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2));
     baseline=record; restored=fromCache; byId('take-progress').textContent='5 / 5회'; baselineUrl=FieldRecordings.samplesToUrl(record.samples);
     byId('takes').hidden=byId('build').hidden=fromCache;
-    const takeNumber=record.representativeIndex+1;
     const title='원본 · '+config.current+' mm', place='위치 '+config.location+' · '+pitch(config.position)+' 포지션';
-    byId('baseline').replaceChildren(soundRow(title,place,player(baselineUrl,title)));
-    const panel=byId('original-extra');
-    panel.replaceChildren(make('p','원본은 다섯 번의 녹음에서 구한 유현·중현의 평균 음향 특성을 반영해 만든 기준음입니다.','result-meta'));
-    const original=fromCache ? null : recorder.getTakes()[record.representativeIndex];
-    if (original) {
-      const disclosure=make('details',null,'original-take');
-      const name='대표 연주의 원녹음 듣기 · '+takeNumber+'회차';
-      disclosure.append(make('summary',name));
-      disclosure.addEventListener('toggle',()=>{
-        if (disclosure.open && !originalUrl && baseline===record) {
-          originalUrl=FieldRecordings.samplesToUrl(original);
-          disclosure.append(player(originalUrl,name));
-        }
-        if (!disclosure.open) disclosure.querySelector('audio')?.pause();
-      });
-      panel.append(disclosure);
-    }
+    const row=soundRow(title,place,player(baselineUrl,title));
+    row.append(make('p','다섯 번 녹음의 평균에 가깝게 보정한 소리입니다.','result-meta'));
+    byId('baseline').replaceChildren(row);
     byId('target-panel').hidden=byId('listening-panel').hidden=false;
     setStatus('base-status',fromCache?'저장한 기준음을 불러왔습니다.':'현재 두께 기준음을 만들었습니다.');
     const goal=taskTargets(config.current)[study?.task===2?1:0];

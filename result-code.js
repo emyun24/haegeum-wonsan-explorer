@@ -222,7 +222,7 @@
     return record;
   }
 
-  function fail() { throw new Error('이 결과를 만든 앱과 버전이 다릅니다. 참여자 화면에서 엑셀을 내려받아 주세요.'); }
+  function fail() { throw new Error('참여자 화면과 이 화면의 앱 버전이 다릅니다. 두 화면을 새로고침한 뒤 QR을 다시 찍어 주세요.'); }
   // 엑셀과 CSV에 쓰이는 모든 값. 담기 전과 읽은 뒤가 한 글자도 다르지 않은지 확인하는 데 쓴다.
   const essence = r => JSON.stringify([r.participant, r.targetProtocol, Date.parse(r.startedAt),
     r.responses.map(a => [a.task, a.outcome === 'incomplete', a.completedAt, a.answeredAt, a.score, a.sourceMm, a.targetMm, a.location, a.position ?? null].map(v => v ?? null)),

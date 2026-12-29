@@ -6,30 +6,19 @@
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#354f80">
   <title>결과 받기 (연구자용)</title>
-  <link rel="stylesheet" href="style.css?v=41"><link rel="stylesheet" href="receive.css?v=qr2">
+  <link rel="stylesheet" href="style.css?v=41"><link rel="stylesheet" href="receive.css?v=42">
 </head>
 <body>
   <header class="sitehead"><div class="mast"><div class="brand"><span>결과 받기 (연구자용)</span></div></div></header>
   <main>
-    <section class="receive-card" aria-labelledby="scan-title">
-      <h2 id="scan-title">참여자 QR 받기</h2>
-      <p>휴대폰 기본 카메라로 참여자의 QR을 찍으면 이 화면이 열리고 결과가 저장됩니다. 노트북으로 받을 때는 여기서 카메라를 켜고 QR을 비춰 주세요.</p>
-      <p id="scan-status" class="status" role="status"></p>
-      <div class="receive-actions"><button type="button" id="camera">카메라 켜기</button>
-        <label id="device-field" hidden>카메라 <select id="device"></select></label></div>
-      <div id="viewer" hidden><video id="video" playsinline muted></video></div>
-    </section>
     <section class="receive-card" aria-labelledby="list-title">
+      <p id="status" role="status"></p>
       <h2 id="list-title">받은 결과 <span id="total"></span></h2>
-      <p id="empty">아직 받은 결과가 없습니다.</p>
-      <div class="table-wrap"><table id="table" hidden><thead><tr><th scope="col">참여자</th><th scope="col">참여 시작</th><th scope="col">T1 SEQ</th><th scope="col">T2 SEQ</th><th scope="col">예측음</th><th scope="col">파일</th></tr></thead><tbody id="rows"></tbody></table></div>
-      <div class="receive-actions" id="export-actions" hidden>
-        <button type="button" id="export-seq">SEQ 모음 CSV</button><button type="button" id="export-graph">그래프 수치 모음 CSV</button><button type="button" id="export-backup">전체 백업</button></div>
-      <p class="receive-note">결과는 이 기기의 이 브라우저에만 저장됩니다. 항상 같은 휴대폰의 같은 카메라 앱으로 받고, 실험이 끝날 때마다 전체 백업을 내려받아 보관해 주세요. 그래프가 든 엑셀은 컴퓨터의 엑셀에서 열어 주세요. 휴대폰 미리보기에서는 다르게 보일 수 있습니다.</p>
-      <label class="receive-import">다른 기기에서 만든 백업 불러오기 <input type="file" id="import" accept=".json,application/json"></label>
-      <p id="list-status" class="status" role="status"></p>
+      <p id="empty">참여자의 QR을 휴대폰 카메라로 찍으면 여기에 결과가 나타납니다.</p>
+      <div class="table-wrap"><table id="table" hidden><thead><tr><th scope="col">참여자</th><th scope="col">참여 시작</th><th scope="col">T1 SEQ</th><th scope="col">T2 SEQ</th><th scope="col">예측음</th><th scope="col">결과 파일</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p class="receive-note">이 목록은 이 휴대폰의 이 브라우저에만 남습니다. 결과를 받으면 바로 엑셀을 내려받아 보관해 주세요. 휴대폰 미리보기에서는 그래프가 다르게 보일 수 있으니 엑셀은 컴퓨터에서 열어 주세요.</p>
     </section>
   </main>
-  <script src="zxing-reader.js?v=3.1.9"></script><script src="bank.js"></script><script src="result-code.js?v=41"></script><script src="graph-export.js?v=seq2"></script><script src="report-workbook.js?v=excel1"></script><script src="receive.js?v=41"></script>
+  <script src="bank.js"></script><script src="result-code.js?v=42"></script><script src="report-workbook.js?v=excel1"></script><script src="receive.js?v=42"></script>
 </body>
 </html>

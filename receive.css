@@ -2,14 +2,10 @@ main { padding-block: 20px 48px; display: grid; gap: 14px; grid-template-columns
 .receive-card { background: #fff; border: 1px solid var(--card-border); border-radius: 12px; padding: 18px 20px; min-width: 0; }
 .receive-card h2 { margin: 0 0 4px; font-size: 1.2rem; }
 .receive-card p { margin: 0; }
-.receive-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; }
-.receive-actions button, #rows button { min-height: 44px; }
-#device { min-height: 44px; max-width: 220px; border: 1px solid var(--border); border-radius: 7px; background: #fff; }
-#viewer { margin-top: 14px; max-width: 560px; border-radius: 10px; overflow: hidden; background: #111a29; }
-#video { display: block; width: 100%; height: auto; }
-#scan-status { margin-top: 10px; font-size: 1.05rem; font-weight: 650; }
-#scan-status[data-done="true"] { color: #17694a; }
-.status[data-error="true"] { color: #a92312; }
+#rows button { min-height: 44px; }
+#status:not(:empty) { margin-bottom: 14px; font-size: 1.05rem; font-weight: 650; }
+#status[data-kind="done"] { color: #17694a; }
+#status[data-kind="error"] { color: #a92312; }
 #total, .receive-note { color: var(--muted); font-weight: 400; }
 .receive-note { font-size: .9rem; margin-top: 14px !important; }
 .table-wrap { overflow-x: auto; margin-top: 10px; }
@@ -18,8 +14,6 @@ th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rul
 th { font-size: .9rem; color: var(--muted); }
 td:last-child { display: flex; gap: 6px; }
 #rows button[data-remove] { color: #913c32; }
-.receive-import { display: block; margin-top: 10px; font-size: .9rem; }
-.receive-import input { display: block; margin-top: 4px; max-width: 100%; }
 @media (max-width: 560px) {
   /* 휴대폰에서는 표를 옆으로 밀지 않도록 한 사람씩 쌓는다. */
   thead { display: none; }
