@@ -1,7 +1,7 @@
 /* 연구자 기기: 참여자 QR을 읽어 이 브라우저에 모으고 엑셀·CSV로 내보낸다. */
 (() => {
   'use strict';
-  const KEY = 'haegeum.received.v1', PARTS = KEY + '.parts', byId = id => document.getElementById(id);
+  const KEY = 'haegeum.received.v2', PARTS = KEY + '.parts', byId = id => document.getElementById(id);
   const video = byId('video'), canvas = document.createElement('canvas'), brush = canvas.getContext('2d', {willReadFrequently: true});
   let records = [], stream = null, lastSaved = '', running = 0;
 

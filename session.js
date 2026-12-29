@@ -212,6 +212,7 @@
       <p id="study-hint" class="study-hint"></p>
       <div class="study-actions"><button id="study-finish" type="button" class="study-button"></button>
       <button id="study-stop" type="button" class="study-button" hidden>미완료로 과업 종료</button>
+      <button id="study-qr" type="button" class="study-button" hidden>결과 QR 보기</button>
       <button id="study-download" type="button" class="study-button" hidden>그래프 엑셀 다시 다운로드</button>
       <button id="study-csv" type="button" class="study-button" hidden>과업별 SEQ 요약 CSV 다운로드</button></div>
       <p id="study-notice" class="study-note" role="status"></p>
@@ -249,7 +250,7 @@
     document.head.append(sheet);
     const byId = id => host.querySelector('#study-' + id);
     ui = {
-      issue: byId('issue'), hint: byId('hint'), notice: byId('notice'), finish: byId('finish'), download: byId('download'), csv: byId('csv'),
+      issue: byId('issue'), hint: byId('hint'), notice: byId('notice'), finish: byId('finish'), download: byId('download'), csv: byId('csv'), qr: byId('qr'),
       stop: byId('stop'), stopDialog: byId('stop-dialog'),
       identity: byId('id-dialog'), idForm: byId('id-form'), idInput: byId('id-input'), idError: byId('id-error'), idSummary: byId('id-summary'),
       apply: byId('id-apply'), reset: byId('reset'), idClose: byId('id-close'),
@@ -272,6 +273,7 @@
     });
     ui.download.addEventListener('click', () => downloadResults('xlsx'));
     ui.csv.addEventListener('click', downloadCSV);
+    ui.qr.addEventListener('click', showQR);
     ui.idInput.addEventListener('input', describeParticipant);
     ui.reset.addEventListener('click', resetParticipant);
     ui.idForm.addEventListener('submit', assign);
@@ -280,7 +282,7 @@
 
   function render() {
     const done = state.phase === 'done';
-    ui.csv.hidden = ui.download.hidden = !done;
+    ui.csv.hidden = ui.download.hidden = ui.qr.hidden = !done;
     ui.finish.hidden = done;
     ui.finish.textContent = state.phase === 'survey' ? `T${state.task} 설문 계속하기` : `T${state.task} 과업 완료`;
     ui.stop.hidden = !(state.participant && state.phase === 'task' && !ready && conditions.attempted === true);
@@ -456,11 +458,17 @@
     ui.survey.close();
     if (state.phase === 'done') downloadResults('xlsx');
     refresh();
-    if (state.phase === 'done') ui.download.focus();
+    if (state.phase === 'done') { ui.download.focus(); showQR(); }
   }
 
   function koreanTime(iso) {
     return new Date(new Date(iso).getTime() + 9 * 3600000).toISOString().replace('T', ' ').replace('Z', '+09:00');
+  }
+
+  function showQR() {
+    if (state?.phase !== 'done') return;
+    try { window.ResultQR.open(snapshot()); }
+    catch { showIssue('결과 QR을 만들 수 없습니다. 내려받은 그래프 엑셀을 전달해 주세요.'); }
   }
 
   function downloadCSV() {
